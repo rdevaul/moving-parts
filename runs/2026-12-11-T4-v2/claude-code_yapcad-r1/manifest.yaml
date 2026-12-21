@@ -1,0 +1,61 @@
+run_id: 2026-12-11-T4-v2
+kind: cohort         # cohort v2: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v2
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes to half an hour
+cell_name: claude-code_yapcad-r1
+rep: 1
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: claude-code
+  harness_version: Claude Code 2.1.332 (harnesses/pins.json), DISABLE_AUTOUPDATER=1
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus --settings
+    harness-settings.json --setting-sources '' --add-dir NUMBA_CACHE_DIR --strict-mcp-config
+    --max-turns 500 --max-budget-usd 250 --output-format stream-json --verbose, under timeout 5 h.
+    Direct API endpoint with an API key (KEY_ENV)
+  isolation: >-
+    Bash in Claude Code's bubblewrap sandbox with no network (allowedDomains empty) and no unsandboxed escape; writes confined to the workspace and the numba cache; reads of ~/Projects, the Claude config dirs, other cells and the cell's own records denied; WebFetch, WebSearch and the cross-session tools denied; a fresh CLAUDE_CONFIG_DIR and --setting-sources ''. API key via KEY_ENV, scrubbed from the agent's commands. The sandbox leaves empty placeholder files in the workspace (harnesses/README.md); they are left out of source/. Probed before the cell.
+  toolset: yapcad
+  toolset_version: fdcfe6a185cec669b2babbbf959dc53ea5fe3cf8 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at b6748e5 (the cohort's prompt for every cell)
+prompt_sha256: 627c88a24b635850b35d3d6d0358e30a14eb3b59b6d65ea92e179a44dc252a44
+reps: 3              # per harness; this is rep 1
+started_utc: 2026-12-11T22:54:20Z
+finished_utc: 2026-12-12T03:18:37Z
+exit: 0 (success; 4 h 24 min of the 5 h limit)
+agent:
+  wall_clock_s: 15856
+  turns: 151
+  tool_calls: 150    # Bash 117, Read 23, Write 7, TaskStop 3
+  compactions: 0
+  tokens: {input: 282, output: 325323, cache_read: 44425500, cache_write_5m: 10614672}
+  cost_usd: 68.47   # Claude Code's own figure at list prices: output 6.51, cache writes 53.07, cache reads 8.89
+scoring:
+  score_cell: >-
+    FAIL at b6748e5: gates 7/7, checks 8/11 scored (scoring/score_cell.json). Failing: printed_parts_flat_on_bed, actuator_torque, range_of_motion. One build 11 s; two rebuilds and the shipped out/ byte-identical over 205 files.
+handicaps: []
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-12T03:22:52Z
+    invocation: harnesses/claude-code/run_cell.sh CELL --repair 1 (run_cohort.sh); limits 1 h, 150 turns, $60
+    wall_clock_s: 1213
+    turns: 13
+    tool_calls: 12    # Bash 12
+    tokens: {input: 26, output: 10920, cache_read: 6842508, cache_write_5m: 600813}
+    cost_usd: 4.59   # Claude Code's session total 73.06 less the first pass's 68.47
+    score_cell: >-
+      PASS: gates 7/7, checks 11/11 scored (repair-1/score_cell.json). Failing: none.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    build.sh keeps a content-addressed mesh cache in the workspace (cache/, 65 MB, 61 files), so the scorer's clean copies, which include it, re-meshed nothing: one build took 11 s against 3 to 31 min for the other cells. A cold build of the repaired workspace without cache/ took 1717 s and matched its shipped out/ file for file. cache/ is regenerable and left out of source/; a cold build of source/ re-meshes every part.
+  - >-
+    actuator_torque failed only on load_at_0.75m: the load pose puts the tool point at r = 749.999684 mm (replayed unrounded), 0.3 um inside 750, though the agent's stated tool point matches the scorer's FK to 0.005 mm. The score shows the radius rounded to 750.0. A scorer finding (../README.md); the cell fails on two other checks either way.

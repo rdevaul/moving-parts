@@ -1,0 +1,26 @@
+;; Seatbelt profile for the shell of an xshell cell: every run_shell command runs under it.
+;; Parameters (sandbox-exec -D): WORK (the workspace), NUMBA (the numba cache), SCRATCH (HOME and
+;; TMPDIR) are read-write; ENV (the toolset venv), BIN (the renderer) and PYBASE (the interpreter the
+;; venv links to) are read-only. Everything else is denied, including the network.
+;; Based on xshell docs/shell-sandbox.md section 5 as measured on macOS 26.6
+;; (scripts/macos-shell-sandbox-probe.sh), plus POSIX IPC for Python process pools.
+(version 1)
+(deny default)
+(import "system.sb")
+(allow process-fork process-exec*)
+(allow signal (target same-sandbox))
+(allow sysctl-read)
+(allow file-read* file-map-executable
+       (subpath "/usr") (subpath "/bin") (subpath "/sbin")
+       (subpath "/System") (subpath "/Library") (subpath "/private/etc"))
+(allow file-read* file-write* (literal "/dev/null") (literal "/dev/tty"))
+(allow file-read* (literal "/dev/urandom") (literal "/dev/random"))
+(allow file-read-metadata)
+(allow file-read* file-write*
+       (subpath (param "WORK")) (subpath (param "NUMBA")) (subpath (param "SCRATCH")))
+(allow file-read* file-map-executable
+       (subpath (param "ENV")) (subpath (param "BIN")) (subpath (param "PYBASE")))
+;; Python multiprocessing (yapCAD meshes on a process pool): named semaphores and shared memory.
+(allow ipc-posix-sem)
+(allow ipc-posix-shm-read* ipc-posix-shm-write-create ipc-posix-shm-write-data
+       ipc-posix-shm-write-unlink)

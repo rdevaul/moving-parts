@@ -1,0 +1,63 @@
+run_id: 2026-12-16-T4-v3-yapcad
+kind: cohort         # cohort v3, yapCAD: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v3
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes
+cell_name: xshell_yapcad-r3
+rep: 3
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: xshell
+  harness_version: xshell-cli 0.2.0 at 4fd9a6e (rdevaul/xshell main; harnesses/pins.json), clean; vision on (view_image in the toolset)
+  harness_invocation: >-
+    harnesses/xshell/run_cell.sh CELL, i.e. xshell run --durable --session cell --output jsonl --approval
+    auto --limits cell, under timeout 5 h + 10 min. Limits: 500 model rounds, 5000 tool calls, 128 tool
+    calls per response, 5 h wall, 30 m per shell command, provider_retries 24, auto_continues 50. Prompt
+    cache 1 h. Server-side compaction at 400K input tokens. Direct API endpoint
+  isolation: >-
+    run_shell's shell is zsh -f +o bgnice under bubblewrap (harnesses/xshell/run_cell.sh, Linux branch): a new root holding only /usr, /etc and the cell's paths; read-write the workspace, the numba cache and a scratch HOME/TMPDIR; read-only the venv, bin/ and the interpreter; every namespace unshared, network included; private /tmp and /dev/shm; --die-with-parent; an empty environment. xshell's file tools are confined to the workspace. A private xshelld per cell; the API key is in its environment only. Probed before the cell.
+  toolset: yapcad
+  toolset_version: 820f5453e64d48c1b79737ba72d59574b7ebd976 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; 8 CPUs, 15 GB RAM; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at d5636ec (the cohort's prompt for every cell)
+prompt_sha256: ba2dc8da5bf05c19b1fe7349486ee087364ff1478ec3f18db25d7870ea0429fb
+reps: 3              # per harness; this is rep 3
+started_utc: 2026-12-16T11:56:17Z
+finished_utc: 2026-12-16T13:59:54Z
+exit: 0 (completed; 2 h 04 min of the 5 h limit)
+agent:
+  wall_clock_s: 7417
+  model_rounds: 84
+  tool_calls: 69    # run_shell 51, write_file 10, read_file 3, view_image 3, job_output 2
+  compactions: 0
+  provider_retries: 27   # connection timeouts to the API endpoint; 1868 s of backoff in all, the longest run 10 attempts in a row
+  tokens: {input: 156, output: 191056, cache_read: 12850267, cache_write: 309810, cache_write_1h: 309810}
+  cost_usd_estimated: 8.87   # list prices: output 3.82, cache writes 2.48, cache reads 2.57
+scoring:
+  score_cell: >-
+    FAIL at d5636ec: gates 7/7, checks 11/13 scored (scoring/score_cell.json). Failing: assembly_bodies_watertight, reach_and_pour. One build 403 s; two rebuilds and the shipped out/ byte-identical over 233 files.
+handicaps:
+  - >-
+    27 provider retries (connection timeouts to the API endpoint), with 1868 s (31 min) of backoff between attempts, plus the time each failed attempt waited before timing out (not recorded). The run finished with 2 h 56 min of its 5 h left.
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-16T14:23:43Z
+    invocation: harnesses/xshell/run_cell.sh CELL --repair 1 (run_cohort.sh); limits 1 h, 150 model rounds
+    wall_clock_s: 1603
+    model_rounds: 20
+    tool_calls: 13    # run_shell 11, edit_file 2
+    provider_retries: 7   # 26 s of backoff
+    tokens: {input: 30, output: 11107, cache_read: 4523119, cache_write: 20022, cache_write_1h: 20022}
+    cost_usd_estimated: 1.29
+    score_cell: >-
+      PASS: gates 7/7, checks 13/13 scored (repair-1/score_cell.json). Failing: none. One build 375 s; byte-identical over 233 files.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    assembly_bodies_watertight failed on the seven servo stand-ins: the agent cut the ROBOTIS mesh at z = 23 to make the horn a separate body and capped the cut, and the cap's rim did not meet the mesh after placement. The same kind of failure is in Claude Code r1 and r2 of this cohort (../README.md).

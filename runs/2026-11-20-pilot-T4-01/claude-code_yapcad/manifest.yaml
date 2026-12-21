@@ -1,0 +1,51 @@
+run_id: 2026-11-20-pilot-T4-01
+kind: pilot            # first T4 cell: does the full pipeline complete? (one rep, draft scoring)
+cohort: v1-draft
+tier: T4
+regression: skip       # two 57 min builds do not fit the 60 min CI job, and the shipped design fails kinematics_structure; scored by hand (FINDINGS.md)
+cell:
+  model: Class F frontier model passed to the harness as --model opus (exact id in the run transcript, kept out of git)
+  model_class: F
+  effort: default
+  harness: claude-code
+  harness_version: 2.1.311 (Claude Code)
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus
+    --settings harness-settings.json --setting-sources "" --add-dir NUMBA_CACHE_DIR
+    --strict-mcp-config --max-turns 500 --max-budget-usd 250 --output-format stream-json
+    --verbose, under timeout 14400
+  isolation: >-
+    Claude Code sandbox (macOS Seatbelt): Bash has no network (allowedDomains empty,
+    unsandboxed commands not allowed); WebFetch/WebSearch denied; writes confined to the
+    workspace and the cell's numba cache; reads of ~/Projects (the repo and the yapCAD
+    checkout), the caller's Claude config, and the cell's provenance files denied for Read
+    and Bash. Fresh CLAUDE_CONFIG_DIR, no MCP servers, no user/project settings; only the
+    caller's apiKeyHelper and env carried over. Verified with four probe runs before the cell.
+    The GPU is not reachable inside the sandbox (wgpu: no Metal adapters); meshing is CPU (numba).
+  toolset: yapcad
+  toolset_version: 3abc2d093220235c19f516e75f407d0f199fd42b with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+prompt: tasks/assemble.py T4 yapcad on fbd3c9c plus the uncommitted 2026-11-20 preamble changes (Python-driver steer)
+prompt_sha256: 14887a8364b01f24d0253cec382b7a017615acd7062ee189a77a928b8c53760d
+reps: 1
+started_utc: 2026-11-21T00:27:35Z
+finished_utc: 2026-11-21T04:27:35Z
+exit: 124 (wall-clock limit, 4 h; killed during its own determinism double-build)
+agent:
+  wall_clock_s: 14400
+  api_s: 4166
+  turns: 125              # 103 + 19 + 3: two background-task completions re-entered the loop
+  tool_calls: {Bash: 84, Read: 23, Write: 8, Edit: 1, TaskStop: 4, ToolSearch: 1}
+  permission_denials: 0
+  cost_usd: 21.45
+scoring:
+  score_cell: >-
+    fail on time: both rebuilds hit build_timeout_s 3600 (a full build is about 57 min),
+    so every gate failed downstream of the timeout (scoring/score_cell.json)
+  shipped_outputs: >-
+    the T4 checks run directly on the outputs the agent shipped, no rebuild
+    (scoring/shipped_checks.json): Stage 0 4/4; kinematics_structure fail;
+    assembly_bodies_watertight fail (3 of 228); printed_parts_flat_on_bed fail (1 of 24);
+    replay checks 4/4 with a hand-extracted pour file
+  replay: scorers/kinematic_replay.py on scoring/pour.hand-extracted.json (scoring/replay.json)

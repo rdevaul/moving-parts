@@ -1,0 +1,71 @@
+run_id: 2026-12-16-T4-v3-yapcad
+kind: cohort         # cohort v3, yapCAD: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v3
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes
+cell_name: claude-code_yapcad-r3
+rep: 3
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: claude-code
+  harness_version: Claude Code 2.1.332 (harnesses/pins.json), DISABLE_AUTOUPDATER=1
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus --settings
+    harness-settings.json --setting-sources '' --add-dir NUMBA_CACHE_DIR --strict-mcp-config
+    --max-turns 500 --max-budget-usd 250 --output-format stream-json --verbose, under timeout 5 h,
+    the whole cell inside harnesses/memcap.sh's systemd scope (MEMORY_MAX=12G). Direct API endpoint
+    with an API key (KEY_ENV)
+  isolation: >-
+    Bash in Claude Code's bubblewrap sandbox with no network (allowedDomains empty) and no unsandboxed escape; writes confined to the workspace and the numba cache; reads of ~/Projects, the Claude config dirs, other cells and the cell's own records denied; WebFetch, WebSearch and the cross-session tools denied; a fresh CLAUDE_CONFIG_DIR and --setting-sources ''. API key via KEY_ENV, scrubbed from the agent's commands. The sandbox leaves empty placeholder files in the workspace (harnesses/README.md); they are left out of source/. Probed before the cell.
+  toolset: yapcad
+  toolset_version: 820f5453e64d48c1b79737ba72d59574b7ebd976 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; 8 CPUs, 15 GB RAM; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at 75a44d3, byte-identical to the prompt of every other cell of the cohort (assembled at d5636ec; same sha256)
+prompt_sha256: ba2dc8da5bf05c19b1fe7349486ee087364ff1478ec3f18db25d7870ea0429fb
+reps: 3              # per harness; this is rep 3
+memory_max: 12G      # the rerun's whole cell ran in a systemd scope, MemoryMax=12G, no swap, OOMPolicy=continue (harnesses/memcap.sh, #34); the prompt did not state the cap
+memory_peak_bytes: 7948595200   # the scope's memory.peak over the first pass (includes page cache); no process was killed for memory
+started_utc: 2026-12-17T17:02:10Z
+finished_utc: 2026-12-17T19:03:01Z
+exit: 0 (success; 2 h 01 min of the 5 h limit)
+agent:
+  wall_clock_s: 7251
+  turns: 125
+  tool_calls: 124    # Bash 94, Read 22, Write 8
+  compactions: 0
+  api_retries: 1     # after 0.6 s
+  tokens: {input: 232, output: 293343, cache_read: 36382283, cache_write_5m: 2688789}
+  cost_usd: 26.59   # Claude Code's own figure at list prices: output 5.87, cache writes 13.44, cache reads 7.28
+scoring:
+  score_cell: >-
+    FAIL at 75a44d3: gates 5/7, checks 11/13 scored (scoring/score_cell.json). Failing: compiles, determinism, reach_and_pour, dynamic_loads. build.sh exits 1 after 597 s (NameError: pose_renders); the rebuilt out/ matches across the two rebuilds, but 6 of the shipped pour renders (of 211 files) differ from the rebuild.
+handicaps: []        # the first attempt's host OOM voided that attempt, not this one (notes)
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-17T19:26:20Z
+    invocation: harnesses/claude-code/run_cell.sh CELL --repair 1 (run_cohort.sh, MEMORY_MAX=12G); limits 1 h, 150 turns, $60
+    wall_clock_s: 3098
+    memory_peak_bytes: 5199785984
+    turns: 18
+    tool_calls: 17    # Bash 15, ToolSearch 1, TaskStop 1
+    api_retries: 2    # each after no response for 181 s and 232 s; the retries went through
+    tokens: {input: 38, output: 18787, cache_read: 7209169, cache_write_5m: 2584988}
+    cost_usd: 14.74   # Claude Code's session total 41.33 less the first pass's 26.59; cache writes 12.92 of it
+    score_cell: >-
+      FAIL: gates 7/7, checks 12/13 scored (repair-1/score_cell.json). Failing: printed_parts_flat_on_bed (gripper_base, which passed on the first pass). One build 653 s; byte-identical over 217 files.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    This is the second attempt at the cell. The first started 2026-12-16T15:14:51Z at repo d5636ec; at 15:58 UTC, 43 minutes in, with three of the agent's yapCAD builds running at once, the runner ran out of memory and the kernel's OOM killer ended the agent's session and the cohort driver's tmux session. That attempt is void (a cell runs once), kept on the runner as claude-code_yapcad-r3.void-host-oom, and not in this record; its cost is not recorded here.
+  - >-
+    The rerun (2026-12-17, 17:02Z to 20:43Z, alone on the runner) ran at repo 75a44d3 (branch v3-yapcad-memcap-rerun: d5636ec plus the two memory-cap commits, harness changes only; no scorer or prompt change) with MEMORY_MAX=12G. The prompt is the same file as every other cell of the cohort (sha256 above) and does not mention the cap. A smoke test under the cap passed for both harnesses before the run. Peak memory in the scope was 7.95 GB in the first pass and 5.20 GB in the repair; the kernel log shows no process killed for memory. The other five cells ran with no cap.
+  - >-
+    compiles and determinism failed on the agent's own late edit: pose_renders was defined after the `if __name__ == "__main__": main()` line of tools/build_arm.py, and the shipped pour renders came from a separate script, not from build.sh. The agent had run its two-build test before that edit.
+  - >-
+    The repair's cost is mostly cache writes (2.58M tokens, $12.92 of $14.74): the session's context is about 520K tokens, Claude Code's cache entries last 5 minutes, and the round's build took about 11 min.

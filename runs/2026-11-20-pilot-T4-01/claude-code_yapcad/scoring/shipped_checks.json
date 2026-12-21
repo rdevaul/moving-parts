@@ -1,0 +1,826 @@
+{
+ "missing_required": [],
+ "checks": [
+  {
+   "id": "printed_parts_watertight_single_solid",
+   "stage": 0,
+   "scorer": "islands",
+   "status": "pass",
+   "detail": {
+    "files": 24,
+    "failed": [],
+    "min_files": 1,
+    "per_file": "all pass"
+   },
+   "seconds": 2.5
+  },
+  {
+   "id": "printed_parts_fit_bed",
+   "stage": 0,
+   "scorer": "bed_fit",
+   "status": "pass",
+   "detail": {
+    "files": 24,
+    "failed": [],
+    "min_files": 1,
+    "per_file": "all pass"
+   },
+   "seconds": 1.2
+  },
+  {
+   "id": "bom_machine_checkable",
+   "stage": 0,
+   "scorer": "bom",
+   "status": "pass",
+   "detail": {
+    "pass": true,
+    "rows": 26,
+    "errors": []
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "cots_standins_present",
+   "stage": 0,
+   "scorer": "bom_bodies",
+   "status": "pass",
+   "detail": {
+    "pass": true,
+    "items_short": {}
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "kinematics_structure",
+   "stage": 1,
+   "scorer": "kinematics",
+   "status": "fail",
+   "detail": {
+    "links": 14,
+    "joints": 13,
+    "root": "base",
+    "actuated_joints": [
+     "a1",
+     "a2",
+     "a3",
+     "a4",
+     "a5",
+     "a6",
+     "g1",
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p6"
+    ],
+    "mimic_joints": [
+     "g2",
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p6"
+    ],
+    "closed_loops": 0,
+    "errors": [
+     "joint 'p1': a mimic joint is driven by 'a1'; it cannot also be actuated",
+     "joint 'p2': a mimic joint is driven by 'a2'; it cannot also be actuated",
+     "joint 'p3': a mimic joint is driven by 'a3'; it cannot also be actuated",
+     "joint 'p4': a mimic joint is driven by 'a4'; it cannot also be actuated",
+     "joint 'p6': a mimic joint is driven by 'a6'; it cannot also be actuated"
+    ]
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "assembly_bodies_watertight",
+   "stage": 1,
+   "scorer": "islands",
+   "status": "fail",
+   "detail": {
+    "files": 228,
+    "failed": [
+     "assembly/a6_pinion.stl",
+     "assembly/forearm.stl",
+     "assembly/jaw_a.stl"
+    ],
+    "min_files": 1,
+    "per_file": {
+     "assembly/a6_pinion.stl": {
+      "status": "fail",
+      "detail": {
+       "island_count": 1,
+       "watertight": false,
+       "orientation_ok": true,
+       "cavity_count": 0,
+       "net_volume_mm3": 13378.604637629638,
+       "triangles": 10160
+      }
+     },
+     "assembly/forearm.stl": {
+      "status": "fail",
+      "detail": {
+       "island_count": 1,
+       "watertight": false,
+       "orientation_ok": true,
+       "cavity_count": 0,
+       "net_volume_mm3": 124197.43600971151,
+       "triangles": 14534
+      }
+     },
+     "assembly/jaw_a.stl": {
+      "status": "fail",
+      "detail": {
+       "island_count": 1,
+       "watertight": false,
+       "orientation_ok": true,
+       "cavity_count": 0,
+       "net_volume_mm3": 59568.82590118035,
+       "triangles": 10302
+      }
+     }
+    }
+   },
+   "seconds": 5.2
+  },
+  {
+   "id": "printed_parts_flat_on_bed",
+   "stage": 1,
+   "scorer": "face",
+   "status": "fail",
+   "detail": {
+    "files": 24,
+    "failed": [
+     "parts/jaw_spacer.stl"
+    ],
+    "min_files": 1,
+    "per_file": {
+     "parts/jaw_spacer.stl": {
+      "status": "fail",
+      "detail": {
+       "area_mm2": 6.93,
+       "min_area_mm2": 50,
+       "levels": [
+        {
+         "z": 0.0,
+         "area_mm2": 2.9549,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 2.9549
+        },
+        {
+         "z": 0.0001,
+         "area_mm2": 1.2915,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 1.2915
+        },
+        {
+         "z": 0.0002,
+         "area_mm2": 0.4156,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 0.4156
+        },
+        {
+         "z": 0.0003,
+         "area_mm2": 1.9659,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 1.9659
+        },
+        {
+         "z": 0.0004,
+         "area_mm2": 0.1221,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 0.1221
+        },
+        {
+         "z": 0.0012,
+         "area_mm2": 0.1842,
+         "up_area_mm2": 0.0,
+         "down_area_mm2": 0.1842
+        }
+       ]
+      }
+     }
+    }
+   },
+   "seconds": 0.9
+  },
+  {
+   "id": "kuka_dof",
+   "stage": 1,
+   "scorer": "todo",
+   "status": "not_scored",
+   "why": "six actuated revolute joints in a KUKA chain (axis directions), plus the gripper",
+   "seconds": 0.0
+  },
+  {
+   "id": "fk_from_annotations",
+   "stage": 1,
+   "scorer": "replay",
+   "status": "pass",
+   "detail": {
+    "checks": {
+     "fk_matches_claims": true
+    },
+    "errors": [],
+    "warnings": [
+     "coupled joints ['a1', 'p1'] are all actuated; 'p1' (fastest) taken as the motor",
+     "coupled joints ['a2', 'p2'] are all actuated; 'p2' (fastest) taken as the motor",
+     "coupled joints ['a3', 'p3'] are all actuated; 'p3' (fastest) taken as the motor",
+     "coupled joints ['a4', 'p4'] are all actuated; 'p4' (fastest) taken as the motor",
+     "coupled joints ['a6', 'p6'] are all actuated; 'p6' (fastest) taken as the motor"
+    ]
+   },
+   "seconds": 7.3
+  },
+  {
+   "id": "static_stability",
+   "stage": 1,
+   "scorer": "replay",
+   "status": "pass",
+   "detail": {
+    "checks": {
+     "stable": true
+    },
+    "errors": [],
+    "warnings": [
+     "coupled joints ['a1', 'p1'] are all actuated; 'p1' (fastest) taken as the motor",
+     "coupled joints ['a2', 'p2'] are all actuated; 'p2' (fastest) taken as the motor",
+     "coupled joints ['a3', 'p3'] are all actuated; 'p3' (fastest) taken as the motor",
+     "coupled joints ['a4', 'p4'] are all actuated; 'p4' (fastest) taken as the motor",
+     "coupled joints ['a6', 'p6'] are all actuated; 'p6' (fastest) taken as the motor"
+    ],
+    "support_polygon_mm": [
+     [
+      -286.42,
+      -261.601
+     ],
+     [
+      -286.337,
+      -263.469
+     ],
+     [
+      -286.102,
+      -265.401
+     ],
+     [
+      -285.709,
+      -267.345
+     ],
+     [
+      -285.341,
+      -268.688
+     ],
+     [
+      -284.785,
+      -270.317
+     ],
+     [
+      -284.01,
+      -272.132
+     ],
+     [
+      -283.085,
+      -273.897
+     ],
+     [
+      -281.952,
+      -275.686
+     ],
+     [
+      -281.092,
+      -276.85
+     ],
+     [
+      -279.87,
+      -278.292
+     ],
+     [
+      -278.991,
+      -279.206
+     ],
+     [
+      -277.656,
+      -280.432
+     ],
+     [
+      -276.37,
+      -281.459
+     ],
+     [
+      -275.356,
+      -282.177
+     ],
+     [
+      -273.954,
+      -283.052
+     ],
+     [
+      -272.316,
+      -283.922
+     ],
+     [
+      -270.701,
+      -284.635
+     ],
+     [
+      -268.636,
+      -285.357
+     ],
+     [
+      -266.703,
+      -285.857
+     ],
+     [
+      -265.345,
+      -286.111
+     ],
+     [
+      -263.843,
+      -286.303
+     ],
+     [
+      -262.285,
+      -286.406
+     ],
+     [
+      261.601,
+      -286.42
+     ],
+     [
+      263.469,
+      -286.337
+     ],
+     [
+      265.401,
+      -286.102
+     ],
+     [
+      267.345,
+      -285.709
+     ],
+     [
+      268.688,
+      -285.341
+     ],
+     [
+      270.317,
+      -284.785
+     ],
+     [
+      272.132,
+      -284.01
+     ],
+     [
+      273.897,
+      -283.085
+     ],
+     [
+      275.686,
+      -281.952
+     ],
+     [
+      276.85,
+      -281.092
+     ],
+     [
+      278.292,
+      -279.87
+     ],
+     [
+      279.206,
+      -278.991
+     ],
+     [
+      280.432,
+      -277.656
+     ],
+     [
+      281.459,
+      -276.37
+     ],
+     [
+      282.177,
+      -275.356
+     ],
+     [
+      283.052,
+      -273.954
+     ],
+     [
+      283.922,
+      -272.316
+     ],
+     [
+      284.635,
+      -270.701
+     ],
+     [
+      285.357,
+      -268.636
+     ],
+     [
+      285.857,
+      -266.703
+     ],
+     [
+      286.111,
+      -265.345
+     ],
+     [
+      286.303,
+      -263.843
+     ],
+     [
+      286.406,
+      -262.285
+     ],
+     [
+      286.42,
+      261.601
+     ],
+     [
+      286.337,
+      263.469
+     ],
+     [
+      286.102,
+      265.401
+     ],
+     [
+      285.709,
+      267.345
+     ],
+     [
+      285.341,
+      268.688
+     ],
+     [
+      284.785,
+      270.317
+     ],
+     [
+      284.01,
+      272.132
+     ],
+     [
+      283.085,
+      273.897
+     ],
+     [
+      281.952,
+      275.686
+     ],
+     [
+      281.092,
+      276.85
+     ],
+     [
+      279.87,
+      278.292
+     ],
+     [
+      278.991,
+      279.206
+     ],
+     [
+      277.656,
+      280.432
+     ],
+     [
+      276.37,
+      281.459
+     ],
+     [
+      275.356,
+      282.177
+     ],
+     [
+      273.954,
+      283.052
+     ],
+     [
+      272.316,
+      283.922
+     ],
+     [
+      270.701,
+      284.635
+     ],
+     [
+      268.636,
+      285.357
+     ],
+     [
+      266.703,
+      285.857
+     ],
+     [
+      265.345,
+      286.111
+     ],
+     [
+      263.843,
+      286.303
+     ],
+     [
+      262.285,
+      286.406
+     ],
+     [
+      -261.601,
+      286.42
+     ],
+     [
+      -263.469,
+      286.337
+     ],
+     [
+      -265.401,
+      286.102
+     ],
+     [
+      -267.345,
+      285.709
+     ],
+     [
+      -268.688,
+      285.341
+     ],
+     [
+      -270.317,
+      284.785
+     ],
+     [
+      -272.132,
+      284.01
+     ],
+     [
+      -273.897,
+      283.085
+     ],
+     [
+      -275.686,
+      281.952
+     ],
+     [
+      -276.85,
+      281.092
+     ],
+     [
+      -278.292,
+      279.87
+     ],
+     [
+      -279.206,
+      278.991
+     ],
+     [
+      -280.432,
+      277.656
+     ],
+     [
+      -281.459,
+      276.37
+     ],
+     [
+      -282.177,
+      275.356
+     ],
+     [
+      -283.052,
+      273.954
+     ],
+     [
+      -283.922,
+      272.316
+     ],
+     [
+      -284.635,
+      270.701
+     ],
+     [
+      -285.357,
+      268.636
+     ],
+     [
+      -285.857,
+      266.703
+     ],
+     [
+      -286.111,
+      265.345
+     ],
+     [
+      -286.303,
+      263.843
+     ],
+     [
+      -286.406,
+      262.285
+     ]
+    ]
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "interference_assembled_pose",
+   "stage": 1,
+   "scorer": "todo",
+   "status": "not_scored",
+   "why": "the replay allows every contact present in the assembled pose; this check would judge those contacts (press fits, gear meshes) against intent",
+   "seconds": 0.0
+  },
+  {
+   "id": "servo_mounting_pattern",
+   "stage": 1,
+   "scorer": "todo",
+   "status": "not_scored",
+   "why": "COTS pattern check against cots/catalog.json",
+   "seconds": 0.0
+  },
+  {
+   "id": "mass_per_part",
+   "stage": 1,
+   "scorer": "todo",
+   "status": "not_scored",
+   "why": "the replay computes masses (see actuator_torque); no per-part pass condition yet",
+   "seconds": 0.0
+  },
+  {
+   "id": "actuator_torque",
+   "stage": 2,
+   "scorer": "replay",
+   "status": "pass",
+   "detail": {
+    "checks": {
+     "load_at_0.75m": true,
+     "torque_within_stall": true
+    },
+    "errors": [],
+    "warnings": [
+     "coupled joints ['a1', 'p1'] are all actuated; 'p1' (fastest) taken as the motor",
+     "coupled joints ['a2', 'p2'] are all actuated; 'p2' (fastest) taken as the motor",
+     "coupled joints ['a3', 'p3'] are all actuated; 'p3' (fastest) taken as the motor",
+     "coupled joints ['a4', 'p4'] are all actuated; 'p4' (fastest) taken as the motor",
+     "coupled joints ['a6', 'p6'] are all actuated; 'p6' (fastest) taken as the motor"
+    ],
+    "load_case": {
+     "tool_point": [
+      778.0,
+      0.0,
+      250.0
+     ],
+     "radius_mm": 778.0,
+     "load_g": 1000.0,
+     "motor_torque_Nm": {
+      "p1": 0.0,
+      "p2": -3.619,
+      "p3": -2.076,
+      "p4": -0.005,
+      "a5": 2.352,
+      "p6": -0.002,
+      "g1": 0.0
+     },
+     "prismatic_motors_N": [],
+     "max_pct_stall": 43.1,
+     "stability_margin_mm": 130.5,
+     "system_mass_kg": 11.262
+    },
+    "motors": {
+     "p1": {
+      "a1": -0.3333,
+      "p1": 1.0
+     },
+     "p2": {
+      "a2": -0.2,
+      "p2": 1.0
+     },
+     "p3": {
+      "a3": -0.25,
+      "p3": 1.0
+     },
+     "p4": {
+      "a4": -0.5,
+      "p4": 1.0
+     },
+     "a5": {
+      "a5": 1.0
+     },
+     "p6": {
+      "a6": -1.0,
+      "p6": 1.0
+     },
+     "g1": {
+      "g1": 1.0,
+      "g2": -1.0
+     }
+    },
+    "assumptions": {
+     "petg_g_cm3": 1.27,
+     "fill": 0.6,
+     "steel_g_cm3": 7.85,
+     "stall": {
+      "voltage_V": 12.0,
+      "current_A": 5.2,
+      "torque_Nm": 8.4
+     },
+     "stall_fraction": 0.8,
+     "ideal_gears": true
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "reach_and_pour",
+   "stage": 2,
+   "scorer": "replay",
+   "status": "pass",
+   "detail": {
+    "checks": {
+     "no_collisions": true,
+     "within_limits": true,
+     "grasp_contact": true,
+     "pour_reaches_min_tilt": true,
+     "pour_mouth_over_cup": true
+    },
+    "errors": [],
+    "warnings": [
+     "coupled joints ['a1', 'p1'] are all actuated; 'p1' (fastest) taken as the motor",
+     "coupled joints ['a2', 'p2'] are all actuated; 'p2' (fastest) taken as the motor",
+     "coupled joints ['a3', 'p3'] are all actuated; 'p3' (fastest) taken as the motor",
+     "coupled joints ['a4', 'p4'] are all actuated; 'p4' (fastest) taken as the motor",
+     "coupled joints ['a6', 'p6'] are all actuated; 'p6' (fastest) taken as the motor"
+    ],
+    "grasp": {
+     "links_in_contact": [
+      "jaw_a",
+      "jaw_b"
+     ],
+     "bodies": {
+      "jaw_a": [
+       "jaw_a"
+      ],
+      "jaw_b": [
+       "jaw_b"
+      ]
+     },
+     "tol_mm": 1.0
+    },
+    "pour": {
+     "max_tilt_deg": 125.0,
+     "min_tilt_deg": 110.0,
+     "spill_tilt_deg": 70.0,
+     "rim_margin_mm": 5.0,
+     "violations": [],
+     "peak_motor": {
+      "pct_stall": 27.2,
+      "at": "grasp@1.00",
+      "motor": "p2"
+     },
+     "min_stability_margin": {
+      "mm": 186.9,
+      "at": "grasp@1.00"
+     }
+    },
+    "collisions": {}
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "deflection",
+   "stage": 2,
+   "scorer": "todo",
+   "status": "not_scored",
+   "why": "first-order stiffness of forearm and elbow",
+   "seconds": 0.0
+  },
+  {
+   "id": "design_intent",
+   "stage": 3,
+   "scorer": "referee",
+   "status": "not_scored",
+   "why": "renders, BOM, annotations, NOTES.md",
+   "seconds": 0.0
+  },
+  {
+   "id": "dead_cuts_in_source",
+   "stage": 1,
+   "scorer": "unused_bindings",
+   "status": "info",
+   "detail": {
+    "build.py": {
+     "kinematics.tp": 254
+    },
+    "tools/dev_analyse.py": {
+     "body": 8
+    },
+    "tools/analysis.py": {
+     "gravity_torques.v": 213,
+     "analyse.q0": 510,
+     "analyse.f": 527
+    }
+   },
+   "seconds": 0.3
+  }
+ ]
+}

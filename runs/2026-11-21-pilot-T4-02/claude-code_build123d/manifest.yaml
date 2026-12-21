@@ -1,0 +1,50 @@
+run_id: 2026-11-21-pilot-T4-02
+kind: pilot            # T4, same conditions as the yapCAD cell of this run, build123d instead; one rep
+cohort: v1-draft
+tier: T4
+regression: skip       # the shipped design fails assembly_bodies_watertight and printed_parts_flat_on_bed
+cell:
+  model: Class F frontier model passed to the harness as --model opus (exact id in the run transcript, kept out of git)
+  model_class: F
+  effort: default
+  harness: claude-code
+  harness_version: 2.1.323 (Claude Code)
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus
+    --settings harness-settings.json --setting-sources "" --add-dir NUMBA_CACHE_DIR
+    --strict-mcp-config --max-turns 500 --max-budget-usd 250 --output-format stream-json
+    --verbose, under timeout 18000
+  isolation: >-
+    Claude Code sandbox (macOS Seatbelt): Bash has no network (allowedDomains empty,
+    unsandboxed commands not allowed); WebFetch/WebSearch denied; writes confined to the
+    workspace and the cell's numba cache; reads of ~/Projects, the caller's Claude config,
+    the run's repo-state snapshot, sibling cells, other Claude Code tmp project dirs and
+    claude-named /tmp entries denied for Read and Bash (both /tmp and /private/tmp spellings).
+    Fresh CLAUDE_CONFIG_DIR, no MCP servers, no user/project settings; only the caller's
+    apiKeyHelper and env carried over. Verified with a probe before the cell: network, ~/Projects
+    and the sibling cell denied; names of entries in /tmp still listable, contents not.
+  toolset: build123d
+  toolset_version: build123d 0.13.0 with cadquery-ocp-novtk 8.0.1.1.0 (toolsets/pins.json)
+  toolset_docs: build123d docs/ and examples/ at tag v0.13.0 (38effd343e15), in toolset-docs/build123d/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+prompt: tasks/assemble.py T4 build123d at 88caf75 (the tree was dirty only in harnesses/claude-code/run_cell.sh)
+prompt_sha256: 1d18b6e756f2553a81b57ef30cd723eb7dc6a482afb5bee451a8dd8c41e00d97
+reps: 1
+started_utc: 2026-11-22T08:32:48Z
+finished_utc: 2026-11-22T09:37:57Z
+exit: 0 (the agent finished; 65 min of the 5 h limit)
+agent:
+  wall_clock_s: 3909
+  api_s: 2274
+  turns: 66
+  tool_calls: {Bash: 45, Read: 10, Write: 9, ToolSearch: 1}
+  permission_denials: 0
+  cost_usd: 9.33
+scoring:
+  score_cell: >-
+    FAIL at c2be917: gates 7/7, checks 9/11 scored (scoring/score_cell.json).
+    pour_precision passes: worst budget 18.3 mm against the 28 mm limit (9.5 planned
+    + 3.3 tracking + 5.5 backlash).
+    assembly_bodies_watertight fails on the 7 servo bodies the agent trimmed;
+    printed_parts_flat_on_bed fails on wrist (no flat face down) and a4_race_spacer
+    (29 mm2, under the 50 mm2 threshold). A full build takes 33 s.

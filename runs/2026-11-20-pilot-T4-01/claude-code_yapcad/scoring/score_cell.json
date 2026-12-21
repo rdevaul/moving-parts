@@ -1,0 +1,53 @@
+{
+ "note": "score_cell.py with the T4.json of 2026-11-20 (before the replay checks); both rebuilds hit build_timeout_s 3600",
+ "gates": {
+  "compiles": {
+   "status": "fail",
+   "detail": {
+    "exit_code": null,
+    "seconds": 3600.02,
+    "stderr_tail": "timed out after 3600 s"
+   }
+  },
+  "determinism": {
+   "status": "fail",
+   "detail": {
+    "rebuilds_differ_count": 253
+   }
+  },
+  "deliverables_present": {
+   "status": "fail",
+   "detail": {
+    "missing": [
+     "out/bom.csv"
+    ]
+   }
+  },
+  "printed_parts_watertight_single_solid": {
+   "status": "fail",
+   "detail": {
+    "files": 0,
+    "failed": [],
+    "min_files": 1,
+    "per_file": "all pass"
+   }
+  },
+  "printed_parts_fit_bed": {
+   "status": "fail",
+   "detail": {
+    "files": 0,
+    "failed": [],
+    "min_files": 1,
+    "per_file": "all pass"
+   }
+  },
+  "bom_machine_checkable": {
+   "status": "fail",
+   "detail": "missing out/bom.csv"
+  },
+  "cots_standins_present": {
+   "status": "fail",
+   "detail": "missing out/bom.csv"
+  }
+ }
+}

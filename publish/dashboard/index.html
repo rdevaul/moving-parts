@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>moving-parts results</title>
+<meta name="description" content="Scores from moving-parts: a benchmark for coding agents that design whole mechanisms in code-CAD, scored by rebuilding and simulating them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* A test-bench sheet: one cohort at a time, its verdicts per harness, then every gate and
+   check per cell, then the measurements, then the clips. Colours are tokens, both themes. */
+:root {
+  --bg: #f3f4f5; --panel: #ffffff; --ink: #1b2026; --muted: #5b6470; --line: #d9dde2; --chip: #eceff2;
+  --accent: #2f66c8; --petg: #c8601e;
+  --pass: #2e7d4f; --pass-bg: #d9efe1; --fail: #b3362c; --fail-bg: #f6dcd8;
+  --error: #7a4fb0; --error-bg: #e9def5; --none: #a3abb5; --none-bg: #eef0f2;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171b; --panel: #1c2026; --ink: #e6e9ed; --muted: #9aa3ae; --line: #2e343c; --chip: #252a31;
+    --accent: #6f9ef0; --petg: #e9874a;
+    --pass: #5cc08a; --pass-bg: #1d3528; --fail: #ef7b6e; --fail-bg: #3d2220;
+    --error: #b896e6; --error-bg: #2f2640; --none: #66707c; --none-bg: #22272e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171b; --panel: #1c2026; --ink: #e6e9ed; --muted: #9aa3ae; --line: #2e343c; --chip: #252a31;
+  --accent: #6f9ef0; --petg: #e9874a;
+  --pass: #5cc08a; --pass-bg: #1d3528; --fail: #ef7b6e; --fail-bg: #3d2220;
+  --error: #b896e6; --error-bg: #2f2640; --none: #66707c; --none-bg: #22272e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+.stack { display: grid; gap: 28px; min-width: 0; }
+/* one track that may shrink below its content, so wide tables scroll inside their box */
+.wrap, .stack, section { grid-template-columns: minmax(0, 1fr); }
+.wrap > *, .stack > *, section > * { min-width: 0; }
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(28px, 3.6vw, 42px)/1.08 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 700 20px/1.2 var(--display); margin: 0; text-wrap: balance; }
+.lede { max-width: 72ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.meta-line { font: 500 12.5px var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs a {
+  text-decoration: none; color: var(--ink); background: var(--chip); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 12px; font: 500 14px var(--body); display: grid; gap: 1px;
+}
+.tabs a small { font: 500 11px var(--mono); color: var(--muted); }
+.tabs a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.tabs a[aria-current="page"] small { color: var(--panel); opacity: .75; }
+.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section { display: grid; gap: 14px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.section-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 80ch; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 12px; min-width: 0; }
+.card h3 { font: 700 17px var(--display); margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0; }
+.stats dt { font: 500 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.stats dd { margin: 0; font: 600 22px/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.stats dd small { font: 500 12px var(--mono); color: var(--muted); }
+.reps { display: flex; gap: 6px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--muted); margin: 0; max-width: 80ch; }
+
+.pill { font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.pass { color: var(--pass); }
+.pill.fail { color: var(--fail); }
+.pill.error { color: var(--error); }
+
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+thead th { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); vertical-align: bottom; text-align: center; }
+tbody th { text-align: left; font-weight: 500; }
+tr.group td, tr.group th { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--petg); text-align: left; background: var(--bg); }
+
+/* the check grid: a square per cell, first pass outside, repaired inside */
+.matrix { min-width: 640px; }
+.matrix td { text-align: center; padding: 5px 4px; }
+.matrix tbody th { font: 400 12.5px var(--mono); color: var(--ink); }
+.matrix thead th.cellhead { writing-mode: horizontal-tb; }
+.sq { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; border: 1.5px solid var(--none); background: var(--none-bg); }
+.sq i { display: block; width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--panel); }
+.s-pass { border-color: var(--pass); background: var(--pass); }
+.s-fail { border-color: var(--fail); background: var(--fail); }
+.s-error { border-color: var(--error); background: var(--error); }
+.i-pass { background: var(--pass); }
+.i-fail { background: var(--fail); }
+.i-error { background: var(--error); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend .sq { width: 18px; height: 18px; }
+.legend .sq i { width: 7px; height: 7px; }
+
+.numbers td { text-align: right; }
+.numbers td.l { text-align: left; }
+td.muted, span.muted { color: var(--muted); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; min-width: 0; }
+figure button { all: unset; cursor: pointer; display: block; position: relative; }
+figure button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--chip); }
+figure .play { position: absolute; right: 8px; bottom: 8px; font: 500 11px var(--mono); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 3px 8px; }
+figcaption { padding: 8px 12px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px; }
+figcaption b { font: 700 14.5px var(--display); }
+
+.brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; align-content: start; gap: 10px; }
+.panel h2 { font-size: 18px; }
+.panel p, .panel li, .panel dd { margin: 0; font-size: 14.5px; }
+.panel b { color: var(--ink); font-weight: 600; }
+.asks { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.asks b { color: var(--petg); }
+.vary { margin: 0; display: grid; gap: 10px; }
+.vary dt { font: 500 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.findings ol { list-style: none; counter-reset: f; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.findings li { counter-increment: f; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.findings li::before { content: counter(f, decimal-leading-zero); font: 500 12px var(--mono); color: var(--muted); }
+.findings h3 { font: 700 16.5px/1.25 var(--display); margin: 0; text-wrap: balance; }
+.findings p { margin: 0; font-size: 14px; color: var(--muted); }
+
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 92ch; border-top: 1px solid var(--line); padding-top: 18px; }
+footer p { margin: 0; }
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 18px; color: var(--muted); }
+code { font: 13px var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">moving-parts · a code-CAD mechanism benchmark</div>
+    <h1>Can a coding agent design a machine that works, not just a part?</h1>
+    <p class="lede">moving-parts gives an agent a written brief, a code-CAD toolkit and a catalogue of real parts, and asks for a complete mechanism. The scorer rebuilds the design from source and tests it in simulation, under load. The first task, <strong>T4</strong>, is a six-axis robot arm that has to pick up a full <strong>500 ml bottle</strong> and <strong>pour it into a cup</strong>.</p>
+    <div class="meta-line" id="meta"></div>
+  </header>
+
+  <div class="brief">
+    <section class="panel">
+      <h2>Why another CAD benchmark</h2>
+      <p>Most CAD benchmarks score the creation or editing of single parts, and frontier models already do well on them. A part is not a machine. We know of no other benchmark that scores the design of a whole mechanism: parts that can be manufactured, joints that move, and actuators that carry the load, checked by rebuilding the design from source and simulating it. Every design is specified for a desktop 3D printer and catalogue parts, so a result can be checked by building it.</p>
+    </section>
+    <section class="panel">
+      <h2>What T4 asks for</h2>
+      <p>Five hours to design a KUKA-style arm and gripper on Dynamixel MX-106R servos, from printable PETG parts and catalogue hardware. To pass, it must:</p>
+      <ul class="asks">
+        <li><b>Build</b> from source, the same bytes every time, as single watertight parts that lie flat on the print bed.</li>
+        <li><b>Move</b> through the required range of motion without collisions or exceeding a joint limit.</li>
+        <li><b>Carry</b> 1 kg at 750 mm within 80% of its servos' stall torque, and weigh 10 kg at most.</li>
+        <li><b>Pour</b>: grasp the bottle, carry it to the cup and pour, at a speed the servos can reach, within 28 mm of the cup and without tipping.</li>
+      </ul>
+      <p>A design that fails gets one repair round, with the scorer's report, the way CI reports to an engineer.</p>
+    </section>
+    <section class="panel">
+      <h2>What we vary</h2>
+      <dl class="vary">
+        <div><dt>Model</dt><dd><b>Claude Opus 5.5</b>, in every cohort so far: one model first, as the baseline. Other frontier and open-weight models follow, measured against it.</dd></div>
+        <div><dt>Harness</dt><dd><b>Claude Code</b>, Anthropic's coding agent, and <b>xshell</b>, a model-agnostic reference harness.</dd></div>
+        <div><dt>Toolset</dt><dd><b>build123d</b> and <b>yapCAD</b>, two Python code-CAD libraries.</dd></div>
+      </dl>
+      <p>Two harnesses and two toolsets, to test the premise first: with the model held fixed, do these choices measurably change the result? xshell and yapCAD are both the maintainer's projects. The tasks, scorers, pins and every score are public, so the comparison can be checked.</p>
+    </section>
+  </div>
+
+  <section class="findings" aria-labelledby="findings-h">
+    <div class="section-head"><h2 id="findings-h">What we have found so far</h2>
+      <p>Cohorts v2 and v3: 18 cells, three reps of each harness per cohort.</p></div>
+    <ol>
+      <li><h3>The harness changes the cost, not the outcome.</h3>
+        <p>With the same model, each harness passed 8 of its 9 cells after repair. xshell's median cost per cell was 1.5× to 4.3× lower than Claude Code's in each cohort, and its repair rounds cost $0.38 to $1.29, against $2.13 to $14.74. The two harnesses count cost differently; see <a href="#costs">how costs are counted</a>.</p></li>
+      <li><h3>Almost no design passes the first time.</h3>
+        <p>2 of 18 first passes met every check. 16 of 18 passed after one round with the scorer's report. The feedback loop matters as much as the first attempt.</p></li>
+      <li><h3>The toolset may matter too.</h3>
+        <p>Every build123d first pass scored 12 or 13 of 13 checks; the yapCAD ones in the same cohort scored 9 to 12, and their repairs cost more. Three reps make this a hint, not a result, and models have seen far more build123d code than yapCAD.</p></li>
+      <li><h3>Passing is not yet buildable.</h3>
+        <p>After the cohorts, we found parts modelled into each other in 8 of the 18 final designs: gear teeth cut into each other, screws across joints. The scorer allowed it then; from cohort v4 it does not. Each cohort's notes below say what we found.</p></li>
+    </ol>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Cohorts"></nav>
+
+  <main class="stack" id="cohort"></main>
+
+  <footer>
+    <p><strong>How to read this.</strong> A cohort is three reps of each harness, run one cell at a time on one machine with the same model, prompt and pins. The <em>first pass</em> is the headline result. <em>Repaired</em> is the verdict after one repair round, in which the agent gets the scorer's report and a one-hour limit. Gates are pass/fail preconditions (the build compiles, is deterministic, and its parts are printable). Checks are the scored tests. Checks marked not scored have no pass condition yet and are left out.</p>
+    <p id="costs"><strong>Costs</strong> are at list prices from each run's token counts, and differ in method between harnesses: xshell's come from its measured tokens, and Claude Code's are the total that Claude Code itself reports. The two harnesses also cache prompts for different lengths of time, so compare costs with care.</p>
+    <p><strong>What is published.</strong> Scores, findings, manifests, the scorer's feedback and these clips. The agents' design source is held out, so the tasks stay usable as a benchmark. The tasks, scorers and harnesses are all in the repository.</p>
+    <p id="links"></p>
+  </footer>
+</div>
+
+<script>
+const STATUS_LABEL = { pass: "pass", fail: "fail", error: "scorer error", not_scored: "not scored", info: "info" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v, d = 1, unit = "") => v == null ? '<span class="muted">—</span>' : `${Number(v).toFixed(d)}${unit}`;
+const median = xs => { const a = xs.filter(x => x != null).sort((p, q) => p - q); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const hours = s => s == null ? null : s / 3600;
+const pill = v => `<span class="pill ${esc(v)}">${esc(v)}</span>`;
+
+let DATA = null;
+
+function cohortFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return DATA.cohorts.find(c => c.id === id) || DATA.cohorts[DATA.cohorts.length - 1];
+}
+
+function render() {
+  const c = cohortFromHash();
+  document.querySelectorAll("#tabs a").forEach(a => a.toggleAttribute("aria-current", false));
+  const tab = document.querySelector(`#tabs a[data-id="${CSS.escape(c.id)}"]`);
+  if (tab) tab.setAttribute("aria-current", "page");
+  const harnesses = [...new Set(c.cells.map(x => x.harness))];
+  const byH = h => c.cells.filter(x => x.harness === h).sort((p, q) => p.rep - q.rep);
+  const main = document.getElementById("cohort");
+  main.innerHTML = [summary(c, harnesses, byH), matrix(c, harnesses, byH), numbers(c, harnesses, byH), gallery(c, harnesses, byH)].join("");
+  main.querySelectorAll("figure button[data-gif]").forEach(b => b.addEventListener("click", () => {
+    const img = b.querySelector("img"), on = img.dataset.playing === "1";
+    img.src = on ? b.dataset.poster : b.dataset.gif;
+    img.dataset.playing = on ? "0" : "1";
+    b.querySelector(".play").textContent = on ? "▶ play" : "■ stop";
+    b.setAttribute("aria-pressed", String(!on));
+  }));
+}
+
+function summary(c, harnesses, byH) {
+  const cards = harnesses.map(h => {
+    const cells = byH(h), n = cells.length;
+    const first = cells.filter(x => x.first.verdict === "pass").length;
+    const final = cells.filter(x => x.final_verdict === "pass").length;
+    const cost = median(cells.map(x => (x.agent?.cost_usd ?? 0) + (x.repair?.cost_usd ?? 0)));
+    const hrs = median(cells.map(x => hours(x.agent?.wall_s)));
+    const reps = cells.map(x => `<span title="rep ${x.rep}: first pass ${esc(x.first.verdict)}${x.repaired ? ", repaired " + esc(x.repaired.verdict) : ""}">${pill(x.final_verdict === "pass" ? "pass" : "fail")}</span>`).join("");
+    return `<div class="card">
+      <h3>${esc(cells[0].harness_label)}</h3>
+      <dl class="stats">
+        <div><dt>First pass</dt><dd>${first}<small> / ${n} pass</small></dd></div>
+        <div><dt>After repair</dt><dd>${final}<small> / ${n} pass</small></dd></div>
+        <div><dt>Median cost</dt><dd>${cost == null ? "—" : "$" + cost.toFixed(2)}<small> per cell</small></dd></div>
+        <div><dt>Median agent time</dt><dd>${hrs == null ? "—" : hrs.toFixed(1)}<small> h of 5</small></dd></div>
+      </dl>
+      <div class="reps" aria-label="final verdict per rep">${reps}</div>
+    </div>`;
+  }).join("");
+  return `<section>
+    <div class="section-head"><h2>${esc(c.label)} · ${esc(c.tier)} with ${esc(c.toolset)}</h2>
+      <p>${esc(c.date)}${c.model ? " · " + esc(c.model) : ""} · ${esc(c.machine || "")}${c.page_url ? ` · <a href="${esc(c.page_url)}">the cohort's write-up</a>` : ""}</p></div>
+    <div class="cards">${cards}</div>
+    ${c.notes ? `<p class="note">${esc(c.notes)}</p>` : ""}
+  </section>`;
+}
+
+function sq(first, repaired) {
+  const cls = ["pass", "fail", "error"].includes(first) ? `s-${first}` : "";
+  const inner = repaired && ["pass", "fail", "error"].includes(repaired) ? `<i class="i-${repaired}"></i>` : "";
+  const t = `first pass: ${STATUS_LABEL[first] || first}${repaired ? "; repaired: " + (STATUS_LABEL[repaired] || repaired) : ""}`;
+  return `<span class="sq ${cls}" title="${esc(t)}" role="img" aria-label="${esc(t)}">${inner}</span>`;
+}
+
+function matrix(c, harnesses, byH) {
+  const cols = harnesses.flatMap(byH);
+  const scored = id => cols.some(x => !["not_scored", "info"].includes(x.first.check_status[id]));
+  const checks = c.check_ids.filter(scored);
+  const skipped = c.check_ids.filter(id => !scored(id) && cols.some(x => x.first.check_status[id] === "not_scored"));
+  const head = harnesses.map(h => `<th colspan="${byH(h).length}">${esc(byH(h)[0].harness_label)}</th>`).join("");
+  const reps = cols.map(x => `<th class="cellhead">r${x.rep}</th>`).join("");
+  const row = (id, get) => `<tr><th scope="row">${esc(id)}</th>${cols.map(x => `<td>${sq(get(x.first, id), x.repaired ? get(x.repaired, id) : null)}</td>`).join("")}</tr>`;
+  const g = (s, id) => s.gate_status[id], k = (s, id) => s.check_status[id];
+  return `<section>
+    <div class="section-head"><h2>Every gate and check</h2>
+      <p>One column per cell. The square is the first pass; the dot inside is the verdict after the repair round, where there was one.</p></div>
+    <div class="legend">
+      <span>${sq("pass")} pass</span><span>${sq("fail")} fail</span><span>${sq("error")} scorer error</span>
+      <span>${sq("fail", "pass")} dot: the verdict after repair (here, fail then pass)</span>
+      <span>no dot: no repair round</span>
+    </div>
+    <div class="tablewrap"><table class="matrix">
+      <thead><tr><th></th>${head}</tr><tr><th></th>${reps}</tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="${cols.length + 1}">Gates</td></tr>
+        ${c.gate_ids.map(id => row(id, g)).join("")}
+        <tr class="group"><td colspan="${cols.length + 1}">Checks</td></tr>
+        ${checks.map(id => row(id, k)).join("")}
+      </tbody>
+    </table></div>
+    ${skipped.length ? `<p class="note">Not scored in this cohort (no pass condition yet): ${skipped.map(s => `<code>${esc(s)}</code>`).join(", ")}.</p>` : ""}
+  </section>`;
+}
+
+function numbers(c, harnesses, byH) {
+  const rows = harnesses.map(h => `<tr class="group"><td colspan="14">${esc(byH(h)[0].harness_label)}</td></tr>` + byH(h).map(x => {
+    const m = x.metrics, final = x.repaired || x.first;
+    const cost = (x.agent?.cost_usd ?? 0) + (x.repair?.cost_usd ?? 0);
+    return `<tr>
+      <th scope="row"><a href="${esc(x.findings_url)}">rep ${x.rep}</a></th>
+      <td class="l">${pill(x.first.verdict)}</td>
+      <td class="l">${x.repaired ? pill(x.repaired.verdict) : '<span class="muted">not needed</span>'}</td>
+      <td>${final.checks[0]} / ${final.checks[1]}</td>
+      <td>${fmt(m.robot_mass_kg, 2)}</td>
+      <td>${fmt(m.reach_mm, 0)}</td>
+      <td>${fmt(m.load_pct_stall, 0)}</td>
+      <td>${fmt(m.tip_margin_mm, 0)}</td>
+      <td>${fmt(m.pour_s, 1)}</td>
+      <td>${m.limiting_motor ? esc(m.limiting_motor) : '<span class="muted">—</span>'}</td>
+      <td>${m.precision_mm == null ? '<span class="muted">—</span>' : `${m.precision_mm.toFixed(1)} / ${m.precision_limit_mm}`}</td>
+      <td>${fmt(hours(x.agent?.wall_s), 2)}</td>
+      <td>${x.repair ? fmt((x.repair.wall_s || 0) / 60, 0) : '<span class="muted">—</span>'}</td>
+      <td>$${cost.toFixed(2)}</td>
+    </tr>`;
+  }).join("")).join("");
+  return `<section>
+    <div class="section-head"><h2>The measurements</h2>
+      <p>From each cell's final score: after its repair round where it had one. Reach and load torque are for 1 kg at the tool point. The pour time is the fastest timing the servos allow. Precision is the worst error budget against the cup's 28 mm.</p></div>
+    <div class="tablewrap"><table class="numbers">
+      <thead><tr><th>Cell</th><th>First pass</th><th>Repaired</th><th>Checks</th><th>Robot<br>kg</th><th>Reach<br>mm</th><th>Load torque<br>% stall</th><th>Tip margin<br>mm</th><th>Pour<br>s</th><th>Limiting<br>motor</th><th>Precision<br>mm</th><th>Agent<br>h</th><th>Repair<br>min</th><th>Cost<br>$</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </section>`;
+}
+
+function gallery(c, harnesses, byH) {
+  const figs = harnesses.flatMap(byH).flatMap(x => Object.entries(x.media || {}).filter(([, v]) => v.poster || v.gif).map(([clip, v]) => {
+    const poster = v.poster || v.gif;
+    const img = `<img src="${esc(poster)}" alt="${esc(`${x.harness_label} rep ${x.rep}: ${clip} in the scorer's simulation`)}" loading="lazy" width="640" height="360">`;
+    const inner = v.gif && v.poster
+      ? `<button type="button" data-gif="${esc(v.gif)}" data-poster="${esc(v.poster)}" aria-pressed="false">${img}<span class="play">▶ play</span></button>`
+      : img;
+    return `<figure>${inner}<figcaption><b>${esc(x.harness_label)} r${x.rep}</b><span class="muted">${esc(clip)}${x.metrics.pour_s ? ` · ${x.metrics.pour_s.toFixed(1)} s` : ""}</span></figcaption></figure>`;
+  }));
+  return `<section>
+    <div class="section-head"><h2>The pours, simulated</h2>
+      <p>The scorer's MuJoCo forward simulation of each final design, carrying the bottle from the grasp to the cup at the fastest timing its servos allow.</p></div>
+    ${figs.length ? `<div class="gallery">${figs.join("")}</div>` : `<div class="empty">No clips recorded for this cohort.</div>`}
+  </section>`;
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  DATA = d;
+  document.getElementById("tabs").innerHTML = d.cohorts.slice().reverse().map(c =>
+    `<a href="#${esc(c.id)}" data-id="${esc(c.id)}">${esc(c.label)}<small>${esc(c.tier)} · ${esc(c.toolset)} · ${esc(c.date)}</small></a>`).join("");
+  const n = d.cohorts.reduce((a, c) => a + c.cells.length, 0);
+  document.getElementById("meta").innerHTML = `<span>${d.cohorts.length} cohort${d.cohorts.length === 1 ? "" : "s"} · ${n} cells</span><span>updated ${esc(d.generated_utc.replace("T", " ").replace("Z", " UTC"))}</span>`;
+  if (d.repo_url) document.getElementById("links").innerHTML = `<a href="${esc(d.repo_url)}">The repository</a> · <a href="${esc(d.repo_url)}/tree/main/tasks">the tasks</a> · <a href="${esc(d.repo_url)}/tree/main/scorers">the scorers</a> · <a href="${esc(d.repo_url)}/blob/main/runs/README.md">every run</a>`;
+  render();
+  addEventListener("hashchange", render);
+}).catch(e => {
+  document.getElementById("cohort").innerHTML = `<div class="empty">Could not load the results (data.json): ${esc(e.message)}</div>`;
+});
+</script>
+</body>
+</html>

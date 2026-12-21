@@ -1,0 +1,66 @@
+run_id: 2026-12-16-T4-v3-yapcad
+kind: cohort         # cohort v3, yapCAD: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v3
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes
+cell_name: claude-code_yapcad-r1
+rep: 1
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: claude-code
+  harness_version: Claude Code 2.1.332 (harnesses/pins.json), DISABLE_AUTOUPDATER=1
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus --settings
+    harness-settings.json --setting-sources '' --add-dir NUMBA_CACHE_DIR --strict-mcp-config
+    --max-turns 500 --max-budget-usd 250 --output-format stream-json --verbose, under timeout 5 h.
+    Direct API endpoint with an API key (KEY_ENV)
+  isolation: >-
+    Bash in Claude Code's bubblewrap sandbox with no network (allowedDomains empty) and no unsandboxed escape; writes confined to the workspace and the numba cache; reads of ~/Projects, the Claude config dirs, other cells and the cell's own records denied; WebFetch, WebSearch and the cross-session tools denied; a fresh CLAUDE_CONFIG_DIR and --setting-sources ''. API key via KEY_ENV, scrubbed from the agent's commands. The sandbox leaves empty placeholder files in the workspace (harnesses/README.md); they are left out of source/. Probed before the cell.
+  toolset: yapcad
+  toolset_version: 820f5453e64d48c1b79737ba72d59574b7ebd976 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; 8 CPUs, 15 GB RAM; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at d5636ec (the cohort's prompt for every cell)
+prompt_sha256: ba2dc8da5bf05c19b1fe7349486ee087364ff1478ec3f18db25d7870ea0429fb
+reps: 3              # per harness; this is rep 1
+started_utc: 2026-12-16T01:03:13Z
+finished_utc: 2026-12-16T03:45:12Z
+exit: 0 (success; 2 h 42 min of the 5 h limit)
+agent:
+  wall_clock_s: 9719
+  turns: 103         # 88 before an API error ended the turn, 15 after (notes)
+  tool_calls: 101    # Bash 81, Read 10, Write 9, ToolSearch 1
+  compactions: 0
+  api_retries: 2     # one after 0.6 s; one after no response for about 4 min, whose retry also got none (notes)
+  tokens: {input: 182, output: 274735, cache_read: 25561182, cache_write_5m: 3610886}
+  cost_usd: 28.66   # Claude Code's own figure at list prices (its session total at the end of the first pass): output 5.49, cache writes 18.05, cache reads 5.11
+  # the stream has 3 result lines: the API error (88 turns, $20.58), a 0-turn line from a background
+  # task's notification, and the 15-turn turn that finished the run; the figures above are the totals
+scoring:
+  score_cell: >-
+    FAIL at d5636ec: gates 7/7, checks 10/13 scored (scoring/score_cell.json). Failing: assembly_bodies_watertight, printed_parts_flat_on_bed, dynamic_loads. One build 506 s; two rebuilds and the shipped out/ byte-identical over 230 files.
+handicaps:
+  - >-
+    About 1 h 53 min in, an API request got no response for 219 s; Claude Code retried once, got no response in the 10 min it allows the retry, and at 2 h 07 min ended the turn with "API Error: No response from API" (result is_error, terminal_reason api_error). The run went on only because queued notifications of finished background commands started a new turn in the same session (notes).
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-16T04:04:54Z
+    invocation: harnesses/claude-code/run_cell.sh CELL --repair 1 (run_cohort.sh); limits 1 h, 150 turns, $60
+    wall_clock_s: 2382
+    turns: 13
+    tool_calls: 12    # Bash 12
+    tokens: {input: 24, output: 10783, cache_read: 3301859, cache_write_5m: 2377811}
+    cost_usd: 12.77   # Claude Code's session total 41.43 less the first pass's 28.66; cache writes 11.89 of it
+    score_cell: >-
+      PASS: gates 7/7, checks 13/13 scored (repair-1/score_cell.json). Failing: none. One build 523 s; byte-identical over 230 files.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    The API error came while the agent was waiting on its own background commands (a checker run, and a wait loop that had passed Bash's 600 s timeout). Those had finished by then; their notifications were queued, and after the error result Claude Code started a 0-turn and then a 15-turn turn from them. In those 15 turns the agent ran its two-build determinism test (identical over 230 files), found that wrist_tube meshed as two shells (an enclosed lightening pocket), opened the pocket and rebuilt, and wrote NOTES.md. Without the queued notifications the run would have ended at the error with that defect in out/.
+  - >-
+    The repair's cost is mostly cache writes (2.38M tokens, $11.89 of $12.77): the session's context is about 480K tokens, Claude Code's cache entries last 5 minutes, and each rebuild (about 9 min) let them expire.

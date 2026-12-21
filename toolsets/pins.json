@@ -1,0 +1,25 @@
+{
+  "schema": "cadbakeoff-pins/1",
+  "note": "The one place toolset pins live. CI installs from here; `python toolsets/pins.py check` fails if a preamble states a different pin. Change a pin here and in the preamble's Pin line together.",
+  "yapcad": {
+    "repo": "https://github.com/rdevaul/yapCAD",
+    "dist": "yapCAD",
+    "commit": "820f5453e64d48c1b79737ba72d59574b7ebd976",
+    "note": "origin/main 2026-12-14, for the next T4 cohort: mesher fixes #137 (pinched pairs at a cell corner), #138 (zero-area triangles flipping cannot remove), #139 (pinched vertices), #140 (unioned parts sharing a face stay joined), #141 (walls and gaps thinner than a cell refined for), #144 (dual-contouring edges under a thousandth of a cell collapsed: #143, the sub-micron edges that made xshell r3 of cohort v2 write an open upper_arm_a); #136 the mesher menagerie tests; #142 fastener threads to ASME B1.1 with a 0.1 mm process clearance. #128 (a union with a face coplanar to a cavity face fails to mesh) is still open; its repro fails at this pin. pip install with the [fast] extra (numba: compiled meshing and simplifying), no conda / OCC (SDF only). The [gpu] extra (wgpu) is previews only and refused for meshing; install it locally if wanted. Previous pins fdcfe6a (2026-12-07), ca973e0 (2026-11-21), 3abc2d0 (2026-11-19), 9af6b2a (2026-11-17), e128afb (2026-11-12), 0536ad9 (2026-11-06).",
+    "extras": [
+      "fast"
+    ]
+  },
+  "build123d": {
+    "pip": [
+      "build123d==0.14.0",
+      "cadquery-ocp-novtk==8.0.1.1.0"
+    ],
+    "version": "0.14.0",
+    "note": "latest stable release (2026-12-04), pinned 2026-12-14 for the next T4 cohort; pip resolves the same OCP as for 0.13.0 (which the T0 pilot used), and the MX-106R stand-in tessellates byte-identically. Previous pin 0.13.0 (2026-11-12)."
+  },
+  "openscad": {
+    "version": null,
+    "note": "TODO(owner): chosen at freeze; no CI job until pinned"
+  }
+}

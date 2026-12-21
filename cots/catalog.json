@@ -1,0 +1,1218 @@
+{
+  "schema": "cadbakeoff-cots/1",
+  "units": {
+    "length": "mm",
+    "mass": "g",
+    "torque": "N.m"
+  },
+  "note": "Reference data for purchased parts and task props. Every entry says where its numbers come from. Fields whose value is null are not yet known from a primary source; do not invent them.",
+  "servos": {
+    "MX-106R": {
+      "manufacturer": "ROBOTIS",
+      "part_number": "MX-106R",
+      "source": {
+        "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106/",
+        "retrieved": "2026-11-12",
+        "drawings": {
+          "MX-106R STEP": "http://en.robotis.com/service/download.php?no=147",
+          "MX-106R PDF": "http://en.robotis.com/service/download.php?no=146",
+          "status": "the download endpoint redirected to an error page on 2026-11-12; the project owner supplied the MX-106R STEP the same day. Geometry fields below are measured from it. The file is not committed (ROBOTIS's file, not ours to redistribute): cots/vendor/robotis/fetch_mx106r.py fetches it at setup and checks the sha256 below."
+        },
+        "model": {
+          "file": "cots/vendor/robotis/MX-106R.stp",
+          "sha256": "eac69a942d121a5f976730ef38b74dc07a8ab07bce5a7ee0ff8b0b7efdfc5d24",
+          "header": "FILE_NAME('DC08_M02_DUMMY','2012-10-12T') written by Pro/ENGINEER: ROBOTIS's simplified model",
+          "measured_with": "build123d 0.13.0 (OpenCascade) on 2026-11-12"
+        }
+      },
+      "mass_g": 153,
+      "envelope_mm": {
+        "W": 40.2,
+        "H": 65.1,
+        "D": 46.0,
+        "note": "as 'Dimensions (W x H x D)' on the manual page. In the model frame: W = X (-20.1..20.1), H = Y (-50.6..14.5), D = Z (case faces at z = -23.0 and +23.0). The horn, centre bolt and idler hub add 7.8 mm on +Z and 1.5 mm on -Z (overall model 40.2 x 65.1 x 55.3)."
+      },
+      "gear_ratio": "225:1",
+      "stall_torque": [
+        {
+          "voltage_V": 11.1,
+          "current_A": 4.8,
+          "torque_Nm": 8.0
+        },
+        {
+          "voltage_V": 12.0,
+          "current_A": 5.2,
+          "torque_Nm": 8.4
+        },
+        {
+          "voltage_V": 14.8,
+          "current_A": 6.3,
+          "torque_Nm": 10.0
+        }
+      ],
+      "no_load_speed_rpm": [
+        {
+          "voltage_V": 11.1,
+          "rpm": 41
+        },
+        {
+          "voltage_V": 12.0,
+          "rpm": 45
+        },
+        {
+          "voltage_V": 14.8,
+          "rpm": 55
+        }
+      ],
+      "stall_torque_note": "Manufacturer's note: stall torque is the maximum momentary torque, not the continuous rating; real-world performance is closer to the N-T performance curve, whose maximum is below stall.",
+      "input_voltage_V": {
+        "min": 10.0,
+        "max": 14.8,
+        "recommended": 12.0
+      },
+      "radial_load_N": {
+        "value": 40,
+        "at_mm_from_horn": 10
+      },
+      "axial_load_N": 20,
+      "backlash_arcmin": 20,
+      "resolution_pulse_per_rev": 4096,
+      "horn": "HN05-N102",
+      "idler_horn": "HN05-I101",
+      "output_axis": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "case_mounting_holes": {
+        "positions_xy": [
+          [
+            -17.3,
+            4.0
+          ],
+          [
+            17.3,
+            4.0
+          ],
+          [
+            -17.3,
+            -18.0
+          ],
+          [
+            17.3,
+            -18.0
+          ],
+          [
+            -17.3,
+            -40.0
+          ],
+          [
+            17.3,
+            -40.0
+          ],
+          [
+            -11.0,
+            -47.8
+          ],
+          [
+            11.0,
+            -47.8
+          ]
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "front_flange": {
+          "diameter": 2.05,
+          "z": [
+            13.5,
+            16.68
+          ],
+          "opens_on": "z = 13.5 (flange underside, -Z)",
+          "entry_diameter_at_z17": 2.7,
+          "note": "2.05 mm is the ISO M2.5 tap drill; the STEP does not encode threads"
+        },
+        "back_flange": {
+          "diameter": 2.7,
+          "z": [
+            -17.0,
+            -14.5
+          ],
+          "through": true,
+          "note": "2.7 mm is the ISO 273 fine clearance for M2.5"
+        },
+        "interpretation": "inferred from geometry, not stated by ROBOTIS: M2.5 screws pass through the back flange and thread into the front flange at these eight positions"
+      },
+      "horn_bolt_pattern": {
+        "part": "HN05-N102",
+        "source": {
+          "title": "ROBOTIS dimension drawing DC08_B (EX-106+), drawn 11/09/2009",
+          "url": "http://web.archive.org/web/2024id_/http://support.robotis.com/en/baggage_files/dynamixel/ex106plusdimension.pdf",
+          "sha256": "738817e3532377d760adbd1f2c32672f8b67f4379a4c0de0c95d7b346e83236e",
+          "retrieved": "2026-11-17",
+          "why_it_applies": "The EX-106+ and MX-106R share the DC08 body (the STEP's header is DC08_M02_DUMMY) and the HN05-N102 horn. Every case dimension on the drawing matches the STEP measurements here: 65.1 x 40.2 x 46, case holes at x +/-17.3, y 4 / -18 / -40 and x +/-11 at y -47.8, M3 tap on the back. The MX-64R (04/26/2012) and RX-64 (12/21/2009) drawings show the same horn callouts.",
+          "also": [
+            {
+              "title": "ROBOTIS MX-64R drawing, 04/26/2012",
+              "url": "http://web.archive.org/web/2024id_/http://support.robotis.com/en/baggage_files/dynamixel/mx-64r.pdf",
+              "sha256": "8088add3330c6d8fad5b6be6f07c91725597c1d19a1a2b776dbb25c30cf652fd"
+            },
+            {
+              "title": "ROBOTIS RX-64 drawing, 12/21/2009",
+              "url": "http://web.archive.org/web/20241117223833id_/http://support.robotis.com/en/baggage_files/dynamixel/rx64dimension.pdf",
+              "sha256": "304c1040b284f11ceda9dd4b3825a5f07d5a86c0a4e06e61e1410a638ca0d8fd"
+            }
+          ]
+        },
+        "face_z": 26.0,
+        "angle_reference": "angles in the XY plane from +X toward +Y, with the horn as ROBOTIS draws it (the alignment dot toward +Y); four holes of each pattern lie on the X and Y axes",
+        "holes": [
+          {
+            "count": 8,
+            "thread": "M2.5",
+            "tap_depth": 2.5,
+            "pcd": 22.0,
+            "angles_deg": [
+              0,
+              45,
+              90,
+              135,
+              180,
+              225,
+              270,
+              315
+            ],
+            "callout": "8-M2.5 TAP DP2.5, P.C.D 22"
+          },
+          {
+            "count": 4,
+            "diameter": 2.0,
+            "depth": 2.5,
+            "pcd": 16.0,
+            "angles_deg": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "callout": "4-Ø2 HOLE DP2.5, P.C.D 16",
+            "note": "plain holes, not tapped (single circle on the drawing); presumably locating pins"
+          }
+        ],
+        "depth_from": "the horn's outer face (z = 26.0); the disc is 2.5 thick (z 23.5..26.0), so the holes run the disc's full thickness",
+        "centre_screw": {
+          "thread": "M3",
+          "length": 8,
+          "source": "Poppy project assembly guide (MX-64, same horn): big horn screw M3x8, horn screws M2.5x4"
+        },
+        "angles_cross_check": "the 0/45/.../315 and 0/90/180/270 angles were also read from the Poppy project's SolidWorks model of the HN05 horn (poppy-project/Robotis-library horn/HN05-N101.SLDPRT, its embedded Parasolid body): 8 hole axes at r 11.000, 4 at r 8.000, 2.5 thick. That model is a third-party part (RX-64 variant); the drawing is the primary source."
+      },
+      "idler_bolt_pattern": {
+        "part": "HN05-I101",
+        "source": {
+          "title": "Poppy project SolidWorks model of the HN05-I101 idler disc (third party, 2013)",
+          "url": "https://github.com/poppy-project/Robotis-library/blob/master/horn/HN05-i101.SLDPRT",
+          "retrieved": "2026-11-17",
+          "how_measured": "hole axes and radii read from the Parasolid body embedded in the .SLDPRT (stream Contents/Config-0-Partition). The same method on the project's horn model reproduced ROBOTIS's horn drawing exactly. The file is not committed (licence unclear); only measurements are recorded.",
+          "primary_source_status": "no ROBOTIS drawing of HN05-I101 was found (e-manual, archived support site, download centre, which still returns an error stub)"
+        },
+        "disc_diameter": 28.0,
+        "disc_thickness": 2.5,
+        "holes": [
+          {
+            "count": 8,
+            "diameter": 2.05,
+            "thread": "M2.5",
+            "pcd": 22.0,
+            "angles_deg": [
+              0,
+              45,
+              90,
+              135,
+              180,
+              225,
+              270,
+              315
+            ],
+            "through": true,
+            "note": "2.05 mm is the M2.5 tap drill, the same convention as the case's front flange; ROBOTIS's photos show the bearing-set disc with this ring of holes, and option frames (e.g. FR05-H101) bolt to horn and idler with one pattern"
+          }
+        ],
+        "angle_reference": "free: the idler turns on its bearing and ROBOTIS says it needs no alignment, so the pattern's angle is set by whatever bolts to it (it turns with the output)",
+        "face_z": null,
+        "face_z_note": "not known from a source. The ROBOTIS STEP shows only the hub (8 dia, z -24.5..-22.3) and recess, not the installed bearing set. If the disc seats on the back face (z -23.0), its outer face is at about z -25.5; confirm before a check depends on it.",
+        "centre_screw": {
+          "thread": "M3",
+          "note": "into the case's back M3 tap (drawing: M3 TAP DP7.5 MAX), retaining the bearing set"
+        }
+      },
+      "frame": "The STEP model's own frame, used by every geometry field here and by the stand-in: origin on the output axis at mid-case; +Z along the output axis toward the horn; X across the 40.2 mm width; Y along the 65.1 mm length, the output axis 14.5 mm from the +Y end.",
+      "case": {
+        "front_face_z": 23.0,
+        "back_face_z": -23.0,
+        "body_x_half_width": 14.5,
+        "flange_x_half_width": 20.1,
+        "front_flange_z": [
+          13.5,
+          17.0
+        ],
+        "back_flange_z": [
+          -17.0,
+          -14.5
+        ],
+        "note": "The core body is 29.0 wide (x +/-14.5); front and back flanges reach the full 40.2 (x +/-20.1) in the z bands given."
+      },
+      "horn_geometry": {
+        "disc_diameter": 28.0,
+        "disc_z": [
+          23.5,
+          26.0
+        ],
+        "outer_face_z": 26.0,
+        "washer_diameter": 18.0,
+        "washer_z": [
+          23.0,
+          23.5
+        ],
+        "centre_bolt_head_diameter": 5.5,
+        "centre_bolt_head_z": [
+          27.8,
+          30.8
+        ]
+      },
+      "idler_geometry": {
+        "hub_diameter": 8.0,
+        "hub_z": [
+          -24.5,
+          -22.3
+        ],
+        "hub_bore_diameter": 3.2,
+        "recess_diameter": 15.0,
+        "recess_z": [
+          -23.0,
+          -22.0
+        ]
+      },
+      "standin": {
+        "file": "cots/standins/servos/mx-106r.stl",
+        "made_by": "cots/vendor/robotis/make_mx106r_standin.py (tessellation of the STEP, tolerance 0.01 mm); not committed, built at setup by fetch_mx106r.py --standin",
+        "sha256": "a4cab5bb3100a6cf37132320f5e40cae3143cca82a59301345d5ca8ffe262764",
+        "sha256_with": "build123d 0.13.0 and 0.14.0 (OCP 8.0.1.1.0, byte-identical); another OCP may tessellate differently",
+        "frame": "as `frame` above"
+      }
+    }
+  },
+  "bearings": {
+    "standard": "ISO 15 deep-groove ball bearings (metric bore). d = bore, D = outside diameter, B = width.",
+    "items": {
+      "623": {
+        "d": 3,
+        "D": 10,
+        "B": 4
+      },
+      "624": {
+        "d": 4,
+        "D": 13,
+        "B": 5
+      },
+      "625": {
+        "d": 5,
+        "D": 16,
+        "B": 5
+      },
+      "608": {
+        "d": 8,
+        "D": 22,
+        "B": 7
+      },
+      "6800": {
+        "d": 10,
+        "D": 19,
+        "B": 5
+      },
+      "6900": {
+        "d": 10,
+        "D": 22,
+        "B": 6
+      },
+      "6000": {
+        "d": 10,
+        "D": 26,
+        "B": 8
+      },
+      "6801": {
+        "d": 12,
+        "D": 21,
+        "B": 5
+      },
+      "6001": {
+        "d": 12,
+        "D": 28,
+        "B": 8
+      },
+      "6802": {
+        "d": 15,
+        "D": 24,
+        "B": 5
+      },
+      "6002": {
+        "d": 15,
+        "D": 32,
+        "B": 9
+      },
+      "6803": {
+        "d": 17,
+        "D": 26,
+        "B": 5
+      },
+      "6804": {
+        "d": 20,
+        "D": 32,
+        "B": 7
+      },
+      "6805": {
+        "d": 25,
+        "D": 37,
+        "B": 7
+      },
+      "6005": {
+        "d": 25,
+        "D": 47,
+        "B": 12
+      },
+      "6806": {
+        "d": 30,
+        "D": 42,
+        "B": 7
+      }
+    },
+    "bom_example": {
+      "item": "bearing_6805",
+      "description": "Deep groove ball bearing 25x37x7",
+      "standard": "ISO 15 6805"
+    }
+  },
+  "fasteners": {
+    "socket_head_cap_screw": {
+      "standard": "ISO 4762. dk = head diameter (max), k = head height, s = hex key size.",
+      "sizes": {
+        "M2": {
+          "dk": 3.8,
+          "k": 2.0,
+          "s": 1.5
+        },
+        "M2.5": {
+          "dk": 4.5,
+          "k": 2.5,
+          "s": 2.0
+        },
+        "M3": {
+          "dk": 5.5,
+          "k": 3.0,
+          "s": 2.5
+        },
+        "M4": {
+          "dk": 7.0,
+          "k": 4.0,
+          "s": 3.0
+        },
+        "M5": {
+          "dk": 8.5,
+          "k": 5.0,
+          "s": 4.0
+        },
+        "M6": {
+          "dk": 10.0,
+          "k": 6.0,
+          "s": 5.0
+        },
+        "M8": {
+          "dk": 13.0,
+          "k": 8.0,
+          "s": 6.0
+        }
+      },
+      "lengths": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80
+      ],
+      "length_note": "Length is measured from under the head. Not every length exists in every diameter; these are the common stocked lengths.",
+      "bom_example": {
+        "item": "screw_m3x10",
+        "description": "Socket head cap screw M3x10",
+        "standard": "ISO 4762 M3x10"
+      }
+    },
+    "hex_nut": {
+      "standard": "ISO 4032 (style 1). s = width across flats, m = height.",
+      "sizes": {
+        "M2": {
+          "s": 4.0,
+          "m": 1.6
+        },
+        "M2.5": {
+          "s": 5.0,
+          "m": 2.0
+        },
+        "M3": {
+          "s": 5.5,
+          "m": 2.4
+        },
+        "M4": {
+          "s": 7.0,
+          "m": 3.2
+        },
+        "M5": {
+          "s": 8.0,
+          "m": 4.7
+        },
+        "M6": {
+          "s": 10.0,
+          "m": 5.2
+        },
+        "M8": {
+          "s": 13.0,
+          "m": 6.8
+        }
+      },
+      "bom_example": {
+        "item": "nut_m3",
+        "description": "Hex nut M3",
+        "standard": "ISO 4032 M3"
+      }
+    },
+    "plain_washer": {
+      "standard": "ISO 7089 (normal series). d1 = inside, d2 = outside, h = thickness.",
+      "sizes": {
+        "M2": {
+          "d1": 2.2,
+          "d2": 5.0,
+          "h": 0.3
+        },
+        "M2.5": {
+          "d1": 2.7,
+          "d2": 6.0,
+          "h": 0.5
+        },
+        "M3": {
+          "d1": 3.2,
+          "d2": 7.0,
+          "h": 0.5
+        },
+        "M4": {
+          "d1": 4.3,
+          "d2": 9.0,
+          "h": 0.8
+        },
+        "M5": {
+          "d1": 5.3,
+          "d2": 10.0,
+          "h": 1.0
+        },
+        "M6": {
+          "d1": 6.4,
+          "d2": 12.0,
+          "h": 1.6
+        },
+        "M8": {
+          "d1": 8.4,
+          "d2": 16.0,
+          "h": 1.6
+        }
+      },
+      "bom_example": {
+        "item": "washer_m3",
+        "description": "Plain washer M3",
+        "standard": "ISO 7089 M3"
+      }
+    },
+    "clearance_hole": {
+      "standard": "ISO 273 clearance hole diameters: fine / medium / coarse.",
+      "sizes": {
+        "M2": {
+          "fine": 2.2,
+          "medium": 2.4,
+          "coarse": 2.6
+        },
+        "M2.5": {
+          "fine": 2.7,
+          "medium": 2.9,
+          "coarse": 3.1
+        },
+        "M3": {
+          "fine": 3.2,
+          "medium": 3.4,
+          "coarse": 3.6
+        },
+        "M4": {
+          "fine": 4.3,
+          "medium": 4.5,
+          "coarse": 4.8
+        },
+        "M5": {
+          "fine": 5.3,
+          "medium": 5.5,
+          "coarse": 5.8
+        },
+        "M6": {
+          "fine": 6.4,
+          "medium": 6.6,
+          "coarse": 7.0
+        },
+        "M8": {
+          "fine": 8.4,
+          "medium": 9.0,
+          "coarse": 10.0
+        }
+      }
+    },
+    "tap_drill": {
+      "standard": "Tap drill for ISO metric coarse threads (nominal minus pitch).",
+      "sizes": {
+        "M2": 1.6,
+        "M2.5": 2.05,
+        "M3": 2.5,
+        "M4": 3.3,
+        "M5": 4.2,
+        "M6": 5.0,
+        "M8": 6.8
+      }
+    }
+  },
+  "props": {
+    "note": "Task objects for T4. These are defined by the benchmark (not purchased parts and not in the BOM): their geometry and mass are fixed here so every cell designs for the same objects. Frames: Z up, origin at the centre of the base resting on the surface.",
+    "water_bottle_500ml": {
+      "body_diameter": 65.0,
+      "height": 205.0,
+      "neck_diameter": 30.0,
+      "neck_height": 15.0,
+      "shoulder_start_z": 170.0,
+      "mass_full_g": 520,
+      "com_full": [
+        0,
+        0,
+        85.0
+      ],
+      "note": "500 ml of water (500 g) plus a 20 g bottle. Grip region: z 20 to 160 (straight body)."
+    },
+    "cup": {
+      "outer_diameter": 90.0,
+      "inner_diameter": 86.0,
+      "height": 110.0,
+      "floor_thickness": 2.0,
+      "capacity_ml": 627,
+      "note": "Open-topped cylinder; holds the whole 500 ml bottle with margin."
+    },
+    "test_object_1kg": {
+      "body_diameter": 70.0,
+      "body_height": 60.0,
+      "handle_diameter": 25.0,
+      "handle_height": 100.0,
+      "mass_g": 1000,
+      "com": [
+        0,
+        0,
+        45.0
+      ],
+      "note": "The 'friendly' 1 kg object: a body with a vertical cylindrical handle on top (z 60 to 160) that a 1-DOF gripper can close on."
+    },
+    "screwdriver": {
+      "handle_diameter": 32.0,
+      "handle_length": 100.0,
+      "shaft_diameter": 6.0,
+      "shaft_length": 100.0,
+      "mass_g": 90,
+      "note": "Lying on its side, axis along X, handle end at the origin. Grip on the handle."
+    }
+  },
+  "machines": {
+    "carvera": {
+      "name": "Makera Carvera (the standard model, not the Carvera Air), 3-axis",
+      "source": {
+        "url": "https://www.makera.com/products/carvera",
+        "retrieved": "2026-12-14"
+      },
+      "work_area_mm": [
+        360,
+        240,
+        140
+      ],
+      "gantry_clearance_mm": 120,
+      "spindle": {
+        "power_W": 200,
+        "max_rpm": 15000
+      },
+      "collet": {
+        "standard": "1/8 in (3.175 mm)",
+        "optional": [
+          "4 mm",
+          "6 mm",
+          "1/4 in"
+        ],
+        "benchmark_rule": "every tool in `cutting_tools` has a 3.175 mm shank; no other collet is used"
+      },
+      "tool_changer_slots": 6,
+      "axes": "X, Y, Z only for this benchmark. The optional rotary (4th) axis is not used",
+      "gcode_dialect": "the Carvera's Smoothieware-based controller: G0, G1, G2/G3 (I, J), G17, G21, G54, G90, M3 S, M5, M6 T; no canned cycles, no cutter compensation",
+      "holder_clearance": {
+        "diameter_mm": 25.0,
+        "from_tip_mm": "the tool's stickout",
+        "note": "benchmark-defined: the scorer treats everything above a tool's stickout as a 25 mm cylinder (collet nut and spindle nose). Makera does not publish the nose geometry; measure it and replace this."
+      }
+    }
+  },
+  "cutting_tools": {
+    "note": "The whole kit for machined parts, defined by the benchmark from sizes commonly sold with a 1/8 in shank. mm. `flute_length` is the cutting length; `stickout` is tip to collet nut. A setup may use at most six tools (the tool changer). There are no undercutting tools (T-slot, keyseat, dovetail), no broach and no reamer: an internal keyway, an undercut or a sharp internal corner cannot be machined.",
+    "items": {
+      "em3175_1f": {
+        "type": "flat_end_mill",
+        "diameter": 3.175,
+        "flutes": 1,
+        "flute_length": 12.0,
+        "stickout": 22.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "use": "roughing, profiles, bores by interpolation"
+      },
+      "em2_2f": {
+        "type": "flat_end_mill",
+        "diameter": 2.0,
+        "flutes": 2,
+        "flute_length": 6.0,
+        "stickout": 16.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "use": "pockets, gear profiles"
+      },
+      "em1_2f": {
+        "type": "flat_end_mill",
+        "diameter": 1.0,
+        "flutes": 2,
+        "flute_length": 3.0,
+        "stickout": 12.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "use": "fine internal corners: 0.5 mm minimum inside radius"
+      },
+      "bn2": {
+        "type": "ball_end_mill",
+        "diameter": 2.0,
+        "flutes": 2,
+        "flute_length": 6.0,
+        "stickout": 16.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "use": "3D surfaces"
+      },
+      "bn1": {
+        "type": "ball_end_mill",
+        "diameter": 1.0,
+        "flutes": 2,
+        "flute_length": 3.0,
+        "stickout": 12.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "use": "fine 3D surfaces"
+      },
+      "ch90": {
+        "type": "chamfer_mill",
+        "diameter": 3.175,
+        "flutes": 2,
+        "flute_length": 1.59,
+        "stickout": 16.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "included_angle_deg": 90,
+        "use": "chamfers, deburring, spotting holes"
+      },
+      "dr205": {
+        "type": "drill",
+        "diameter": 2.05,
+        "flutes": 2,
+        "flute_length": 12.0,
+        "stickout": 20.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "point_angle_deg": 118,
+        "use": "M2.5 tap drill"
+      },
+      "dr25": {
+        "type": "drill",
+        "diameter": 2.5,
+        "flutes": 2,
+        "flute_length": 14.0,
+        "stickout": 22.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "point_angle_deg": 118,
+        "use": "M3 tap drill"
+      },
+      "dr33": {
+        "type": "drill",
+        "diameter": 3.3,
+        "flutes": 2,
+        "flute_length": 16.0,
+        "stickout": 24.0,
+        "shank": 3.175,
+        "material": "solid carbide",
+        "point_angle_deg": 118,
+        "use": "M4 tap drill"
+      }
+    },
+    "hand_operations": [
+      "tapping M2.5, M3 and M4 by hand in drilled holes",
+      "deburring",
+      "sawing stock to length before machining",
+      "pressing bearings, pins and bushings",
+      "cutting tabs and filing them flush"
+    ]
+  },
+  "machining_parameters": {
+    "note": "Cutting parameters for C360 brass on the Carvera. The scorer uses these to estimate machine time and to check agent-written G-code. Only the first row is Makera's own figure; the others are scaled from it by the benchmark and are PROVISIONAL until someone has cut the parts. They are deliberately conservative.",
+    "source": {
+      "url": "https://wiki.makera.com/en/speeds-and-feeds",
+      "retrieved": "2026-12-14",
+      "what": "brass, 3 mm single-flute metal bit: 12000 rpm, 300 mm/min feed, 100 mm/min plunge, 0.05 mm depth of cut. No brass figure is given for a 3.175 mm tool; the 3 mm figure is applied to it."
+    },
+    "brass_c360": {
+      "em3175_1f": {
+        "rpm": 12000,
+        "feed_mm_min": 300,
+        "plunge_mm_min": 100,
+        "depth_of_cut_mm": 0.05,
+        "stepover_mm": 1.27,
+        "basis": "Makera wiki (3 mm tool)"
+      },
+      "em2_2f": {
+        "rpm": 12000,
+        "feed_mm_min": 200,
+        "plunge_mm_min": 60,
+        "depth_of_cut_mm": 0.04,
+        "stepover_mm": 0.8,
+        "basis": "benchmark, provisional"
+      },
+      "em1_2f": {
+        "rpm": 12000,
+        "feed_mm_min": 100,
+        "plunge_mm_min": 30,
+        "depth_of_cut_mm": 0.02,
+        "stepover_mm": 0.4,
+        "basis": "benchmark, provisional"
+      },
+      "bn2": {
+        "rpm": 12000,
+        "feed_mm_min": 200,
+        "plunge_mm_min": 60,
+        "depth_of_cut_mm": 0.04,
+        "stepover_mm": 0.1,
+        "basis": "benchmark, provisional (finishing stepover)"
+      },
+      "bn1": {
+        "rpm": 12000,
+        "feed_mm_min": 100,
+        "plunge_mm_min": 30,
+        "depth_of_cut_mm": 0.02,
+        "stepover_mm": 0.05,
+        "basis": "benchmark, provisional (finishing stepover)"
+      },
+      "ch90": {
+        "rpm": 12000,
+        "feed_mm_min": 200,
+        "plunge_mm_min": 60,
+        "depth_of_cut_mm": 0.3,
+        "basis": "benchmark, provisional"
+      },
+      "dr205": {
+        "rpm": 6000,
+        "feed_mm_min": 30,
+        "peck_mm": 0.5,
+        "basis": "benchmark, provisional"
+      },
+      "dr25": {
+        "rpm": 6000,
+        "feed_mm_min": 30,
+        "peck_mm": 0.5,
+        "basis": "benchmark, provisional"
+      },
+      "dr33": {
+        "rpm": 5000,
+        "feed_mm_min": 30,
+        "peck_mm": 0.5,
+        "basis": "benchmark, provisional"
+      }
+    },
+    "rapid_mm_min": 3000,
+    "tool_change_s": 30,
+    "setup_change_s": 600,
+    "machine_time_budget_h": 10
+  },
+  "stock": {
+    "note": "Brass a machined part may be cut from. Each machined part names one item and a length. mm. Sizes are common metric stock; the nearest inch sizes (1/2, 3/4, 1, 1-1/2 in rod; 1/8, 1/4, 3/8 x 2 in bar) are accepted on the bench.",
+    "alloy": "C36000 free-cutting brass, half hard (H02): UNS C36000, ASTM B16; outside the US, CuZn39Pb3 (CW614N). It contains about 3% lead: wash hands after handling, and keep chips out of the house.",
+    "items": {
+      "brass_rod_12": {
+        "shape": "round",
+        "diameter": 12.0,
+        "max_length": 150
+      },
+      "brass_rod_20": {
+        "shape": "round",
+        "diameter": 20.0,
+        "max_length": 150
+      },
+      "brass_rod_25": {
+        "shape": "round",
+        "diameter": 25.0,
+        "max_length": 150
+      },
+      "brass_rod_40": {
+        "shape": "round",
+        "diameter": 40.0,
+        "max_length": 150
+      },
+      "brass_bar_3x50": {
+        "shape": "flat",
+        "thickness": 3.0,
+        "width": 50.0,
+        "max_length": 150
+      },
+      "brass_bar_6x50": {
+        "shape": "flat",
+        "thickness": 6.0,
+        "width": 50.0,
+        "max_length": 150
+      },
+      "brass_bar_10x50": {
+        "shape": "flat",
+        "thickness": 10.0,
+        "width": 50.0,
+        "max_length": 150
+      }
+    },
+    "total_brass_stock_limit_g": 300,
+    "rules": {
+      "facing_allowance_mm": 0.5,
+      "min_grip_mm": 4.0,
+      "note": "A part must fit inside its stock piece with 0.5 mm to spare on every machined face, and each setup needs 4 mm of stock for the vise to hold, or tabs to a frame of stock at least 3 mm wide."
+    }
+  },
+  "materials": {
+    "note": "Design values the scorer checks stresses against. MPa, g/cm3. A `design_*` value is what a part may see at the stated load; the scorer applies no further factor.",
+    "brass_c360_h02": {
+      "density": 8.49,
+      "youngs_modulus": 97000,
+      "source": {
+        "standard": "ASTM B16/B16M-10, H02 rod, minimum tensile / yield (0.5% extension under load)",
+        "url": "https://cdn.standards.iteh.ai/samples/75244/8f4318769e8645e784c910c17a86ef2a/ASTM-B16-B16M-10.pdf",
+        "retrieved": "2026-12-15",
+        "note": "Read from a search summary of the 2010 edition, in ksi; check the current edition before freezing. Flat bar is taken at the rod row for its thickness."
+      },
+      "minimums_by_size": [
+        {
+          "size_up_to_mm": 12.7,
+          "tensile": 393,
+          "yield": 172
+        },
+        {
+          "size_up_to_mm": 25.4,
+          "tensile": 379,
+          "yield": 172
+        },
+        {
+          "size_up_to_mm": 50.8,
+          "tensile": 345,
+          "yield": 138
+        }
+      ],
+      "design_static": "minimum yield for the stock size / 1.5 (115 MPa up to 25.4 mm, 92 MPa above)",
+      "design_shock": "minimum yield for the stock size (172 or 138 MPa)",
+      "design_endurance": 85,
+      "design_endurance_basis": "benchmark-defined: 0.25 x the lowest minimum tensile (345 MPa). No fatigue figure was found in a primary source.",
+      "pairing": "brass on brass wears and galls; run brass against steel or PET-G, or grease it and say so in NOTES.md"
+    },
+    "petg_fdm": {
+      "density": 1.27,
+      "fill": 0.6,
+      "youngs_modulus": 1900,
+      "design_static_in_layer": 20,
+      "design_static_across_layers": 8,
+      "design_shock_in_layer": 30,
+      "design_shock_across_layers": 12,
+      "design_endurance_in_layer": 8,
+      "design_endurance_across_layers": 4,
+      "basis": "benchmark-defined, for printed PET-G with the load in the plane of the layers or across them (across = along the part's print Z in out/parts/). Typical filament data sheets give 45-50 MPa tensile for moulded bars; these values allow for layers, infill and creep."
+    },
+    "steel_shaft_1045": {
+      "density": 7.85,
+      "youngs_modulus": 205000,
+      "note": "the rover's 8 mm rocker shafts and purchased steel pins, keys and screws. They are the interface, not the design: the scorer does not judge their stress."
+    }
+  },
+  "hardware": {
+    "note": "Purchased parts a T5 design may use besides the bearings and fasteners above. Steel unless stated.",
+    "parallel_key": {
+      "standard": "DIN 6885 A",
+      "sizes": {
+        "3x3": {
+          "width": 3.0,
+          "height": 3.0,
+          "lengths": [
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            25,
+            30
+          ]
+        }
+      },
+      "bom_example": {
+        "item": "key_3x3x20",
+        "description": "Parallel key 3x3x20",
+        "standard": "DIN 6885 A 3x3x20"
+      }
+    },
+    "dowel_pin": {
+      "standard": "ISO 8734 (hardened, m6)",
+      "diameters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "lengths": [
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        30,
+        40
+      ],
+      "bom_example": {
+        "item": "pin_4x16",
+        "description": "Dowel pin 4x16",
+        "standard": "ISO 8734 4x16"
+      }
+    },
+    "shoulder_screw": {
+      "standard": "ISO 7379",
+      "sizes": {
+        "6": {
+          "shoulder": 6.0,
+          "thread": "M5"
+        },
+        "8": {
+          "shoulder": 8.0,
+          "thread": "M6"
+        },
+        "10": {
+          "shoulder": 10.0,
+          "thread": "M8"
+        }
+      },
+      "shoulder_lengths": [
+        10,
+        12,
+        16,
+        20,
+        25,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "bom_example": {
+        "item": "shoulder_8x30",
+        "description": "Shoulder screw 8x30 M6",
+        "standard": "ISO 7379 8x30"
+      }
+    },
+    "set_screw": {
+      "standard": "ISO 4026 (flat point)",
+      "threads": [
+        "M3",
+        "M4"
+      ],
+      "lengths": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    }
+  },
+  "interfaces": {
+    "yaprover_differential": {
+      "note": "Where the differential cartridge meets the yapRover (v0.2). Chassis frame: origin on the rocker axis at the rover's centre plane, X forward, Y to the left along the rocker axis, Z up. mm.",
+      "source": {
+        "repo": "https://github.com/rdevaul/yapRover",
+        "commit": "07e377e",
+        "files": [
+          "designs/yaprover_suspension_detailed.dsl",
+          "docs/differential.md",
+          "src/yaprover/kinematics/rocker_bogie.py"
+        ]
+      },
+      "deck": {
+        "top_z": -19.0,
+        "underside_z": -29.0,
+        "opening_xy": [
+          88.0,
+          68.0
+        ],
+        "opening_centre": [
+          0,
+          0
+        ]
+      },
+      "mount_screws": {
+        "thread": "M4",
+        "hole_diameter": 4.4,
+        "positions_xy": [
+          [
+            52,
+            40
+          ],
+          [
+            52,
+            13
+          ],
+          [
+            52,
+            -13
+          ],
+          [
+            52,
+            -40
+          ],
+          [
+            -52,
+            40
+          ],
+          [
+            -52,
+            13
+          ],
+          [
+            -52,
+            -13
+          ],
+          [
+            -52,
+            -40
+          ]
+        ],
+        "note": "through the 10 mm deck, nyloc nuts under it"
+      },
+      "envelope": {
+        "above_deck": {
+          "x": [
+            -60,
+            60
+          ],
+          "y": [
+            -48,
+            48
+          ],
+          "z": [
+            -19,
+            40
+          ]
+        },
+        "through_deck": {
+          "x": [
+            -44,
+            44
+          ],
+          "y": [
+            -34,
+            34
+          ],
+          "z": [
+            -29,
+            -19
+          ]
+        },
+        "note": "benchmark-defined from the v0.2 cradle (120 x 96 footprint, top at z = +29) with 11 mm more height. Nothing may hang below the deck's underside. The two shafts leave the envelope through its y faces."
+      },
+      "rocker_shafts": {
+        "diameter": 8.0,
+        "axis": "Y, through the origin",
+        "material": "steel_shaft_1045",
+        "enter_envelope_at_y": [
+          48,
+          -48
+        ],
+        "inboard_end": "yours to place, anywhere short of the other shaft; the two shafts turn in opposite senses and cannot be one piece",
+        "keyseat": {
+          "standard": "DIN 6885 A 3x3",
+          "depth_in_shaft": 1.8,
+          "max_length": 30,
+          "note": "each shaft carries one keyseat inside the envelope; its position and length (up to 30 mm) are yours, stated in NOTES.md"
+        },
+        "support": "each shaft already runs in two 608 bearings in the rover's towers, outside the envelope (y = 81.1 and 93.9, mirrored). Bearings inside the envelope are yours to add."
+      },
+      "existing_design": {
+        "gears": "four 24-tooth module 1.5 straight miter gears, 8 mm face, printed PET-G",
+        "rocker_travel_deg": [
+          -18,
+          18
+        ],
+        "front_wheel_arm_mm": 190.0,
+        "rover_mass_target_kg": 6.0
+      },
+      "requirements": {
+        "design_mass_kg": 8.0,
+        "peak_torque_Nm": 15.0,
+        "peak_basis": "8 kg x 9.81 x 0.190 m: the whole rover standing on one front wheel",
+        "shock_torque_Nm": 22.5,
+        "endurance_torque_Nm": 5.0,
+        "endurance_reversals": 100000,
+        "travel_deg": [
+          -20,
+          20
+        ],
+        "lost_motion_max_deg": 0.5,
+        "windup_max_deg_at_peak": 1.0
+      }
+    }
+  }
+}

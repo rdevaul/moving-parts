@@ -1,0 +1,77 @@
+run_id: 2026-11-24-pilot-T4-05
+kind: pilot            # xshell then Claude Code in sequence, same prompt and endpoint; one rep each
+cohort: v1-draft
+tier: T4
+regression: skip       # one build is 2207 s at 14+ processes; too big for the CI runner (as pilots 02, 04)
+cell:
+  model: Class F frontier model, the same model as pilots 02 and 04 (exact id in the run transcript, kept out of git)
+  model_class: F
+  effort: medium       # what Claude Code sends when no effort is set, per its session logs
+  thinking: adaptive, summarized
+  harness: xshell
+  harness_version: >-
+    xshell-cli 0.2.0 at 3b86b2c (rdevaul/xshell feat/agent-tools, PR 174, on 173 and 172; clean):
+    adds write_file, edit_file, run_shell background jobs, job_output, job_kill, adoption of
+    processes a command leaves running, and binary detection in read_file
+  harness_invocation: >-
+    harnesses/xshell/run_cell.sh CELL at dedc76c, i.e. xshell --config xshell/config.toml run
+    --ephemeral --output jsonl --approval auto --limits cell --prompt-file prompt.md, under
+    timeout 5 h + 10 m. Limits: 500 model rounds, 5000 tool calls, 5 h wall, 30 m per shell
+    command. Prompt cache 1 h. Server-side compaction at 400K input tokens; xshell's own
+    compaction off (max_history_bytes = 0). Direct API endpoint
+  isolation: >-
+    run_shell's shell is zsh -f +o bgnice under sandbox-exec with harnesses/xshell/shell.sb, with
+    TMPPREFIX in the scratch directory: no network; writes confined to the workspace, the numba
+    cache and a scratch HOME/TMPDIR; reads of the venv, the renderer, its interpreter and the
+    system only. xshell's read and write tools are confined to the workspace (openat with
+    O_NOFOLLOW; symlinks cannot escape). A private xshelld per cell; the API key is in its
+    environment only.
+  toolset: yapcad
+  toolset_version: ca973e0d95fd0dc7f5e412c685f47da9445c0787 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+prompt: tasks/assemble.py T4 yapcad at dedc76c (same text as pilot 04)
+prompt_sha256: 627c88a24b635850b35d3d6d0358e30a14eb3b59b6d65ea92e179a44dc252a44
+reps: 1
+started_utc: 2026-11-24T22:00:22Z
+finished_utc: 2026-11-25T02:02:18Z
+exit: 0 (the agent finished; 4 h 02 min of the 5 h limit)
+agent:
+  wall_clock_s: 14516
+  model_rounds: 174
+  tool_calls: 202    # run_shell 114, edit_file 28, job_output 21, read_file 16, write_file 15, list_directory 4, job_kill 3, view_image 1
+  compactions: 1     # at response 57, prompt 401K tokens
+  tokens: {input: 396, output: 368280, cache_read: 28731104, cache_write: 640572, cache_write_1h: 637371}
+  cost_usd_estimated: 18.23   # list prices: output 7.37, cache writes 5.12, cache reads 5.75
+scoring:
+  score_cell: >-
+    FAIL at dedc76c: gates 7/7, checks 8/11 scored (scoring/score_cell.json). A full build
+    takes 2207 s; determinism holds over 227 files. Failing: printed_parts_flat_on_bed (elbow,
+    0 mm2 at z = 0 against 50 required); assembly_bodies_watertight (all seven servo bodies: the
+    agent cut the horn off the supplied MX-106R mesh and its cap does not close the hole);
+    range_of_motion (g1 declared to 25 deg, the fingers collide past 20). pour_precision
+    passes: worst budget 16.0 mm against the 28 mm limit (5.0 planned + 4.7 tracking + 6.3
+    backlash).
+handicaps: []        # pilot 04's three harness problems are fixed; none seen in this run
+repair_rounds:
+  - round: 1
+    mode: fresh          # the pinned xshell has no run --durable, so the session cannot resume
+    date_utc: 2026-12-07T23:26:37Z
+    invocation: REPAIR_MODE=fresh harnesses/xshell/run_cell.sh CELL --repair 1 (a6155c2); limits 1 h, 150 model rounds
+    harness_version: xshell-cli 0.2.0 at 3b86b2c, as the first pass
+    wall_clock_s: 1268
+    model_rounds: 29
+    tool_calls: 30       # run_shell 26, read_file 2, edit_file 1, job_output 1
+    tokens: {input: 60, output: 15479, cache_read: 992899, cache_write: 52023, cache_write_1h: 52023}
+    cost_usd_estimated: 0.92
+    score_cell: >-
+      PASS: gates 7/7, checks 11/11 scored (repair-1/score_cell.json). Fixed
+      assembly_bodies_watertight, printed_parts_flat_on_bed and range_of_motion; nothing that
+      passed before fails. The scorer's build time is not comparable (machine under load).
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    The other cell of this run, claude-code_yapcad, runs after this one on the same prompt,
+    the same direct endpoint and an API key (harnesses/claude-code KEY_ENV, a480338). Two
+    attempts before it failed authentication within a second, before any model request, and
+    are kept in the cell directory as void attempts.

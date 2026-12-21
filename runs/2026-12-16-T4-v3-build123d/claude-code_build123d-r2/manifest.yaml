@@ -1,0 +1,53 @@
+run_id: 2026-12-16-T4-v3-build123d
+kind: cohort         # cohort v3, build123d: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v3
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes under a minute to 20 minutes
+cell_name: claude-code_build123d-r2
+rep: 2
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  vision: true         # Claude Code's Read tool shows images; nothing to set
+  harness: claude-code
+  harness_version: Claude Code 2.1.332 (harnesses/pins.json), DISABLE_AUTOUPDATER=1
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus --settings
+    harness-settings.json --setting-sources '' --add-dir NUMBA_CACHE_DIR --strict-mcp-config
+    --max-turns 500 --max-budget-usd 250 --output-format stream-json --verbose, under timeout 5 h.
+    Direct API endpoint with an API key (KEY_ENV)
+  isolation: >-
+    Bash in Claude Code's bubblewrap sandbox with no network (allowedDomains empty) and no unsandboxed escape; writes confined to the workspace and the numba cache; reads of ~/Projects, the Claude config dirs, other cells and the cell's own records denied; WebFetch, WebSearch and the cross-session tools denied; a fresh CLAUDE_CONFIG_DIR and --setting-sources ''. API key via KEY_ENV, scrubbed from the agent's commands. The sandbox leaves empty placeholder files in the workspace (harnesses/README.md); they are left out of source/. Probed before the cell.
+  toolset: build123d
+  toolset_version: build123d 0.14.0 with cadquery-ocp-novtk 8.0.1.1.0, plus numpy (toolsets/pins.json); the venv's pip freeze is in cell.json
+  toolset_docs: build123d repository at 1b82000, in toolset-docs/build123d
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host, 8 CPUs, 15 GB RAM; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 build123d at d5636ec (the cohort's prompt for every cell)
+prompt_sha256: 1d73bc7cddd0d569eb358dc43f75be2b964b18f8dbe5ff2efdf3d3c41a4c52dc
+reps: 3              # per harness; this is rep 2
+started_utc: 2026-12-15T09:35:27Z
+finished_utc: 2026-12-15T11:02:33Z
+exit: 0 (success; 1 h 27 min of the 5 h limit)
+agent:
+  wall_clock_s: 5226
+  turns: 86
+  tool_calls: 85    # Bash 64, Read 10, Write 7, ToolSearch 2, TaskStop 1, Monitor 1
+  compactions: 0
+  tokens: {input: 158, output: 272275, cache_read: 19088475, cache_write_5m: 1173602}
+  cost_usd: 15.13   # Claude Code's own figure at list prices: output 5.45, cache writes 5.87, cache reads 3.82
+  # the stream has 2 result lines: after the run's result, a 1-turn, 4-second turn (a background task's
+  # notification) wrote the whole prompt to the cache again (383,489 tokens, none read), $1.92, and brings
+  # Claude Code's session total to 17.05; the figures above are the run's
+scoring:
+  score_cell: >-
+    PASS at d5636ec: gates 7/7, checks 13/13 scored (scoring/score_cell.json). Failing: none. One build 50 s; two rebuilds and the shipped out/ byte-identical over 228 files.
+handicaps: []
+repair_rounds: []    # passed on the first pass: no repair round
+notes:
+  - >-
+    Two requests followed tool calls that ran 5.5 and 10 min (a replay and a joint sweep; the Bash progress lines), and each wrote the whole prompt to the 5-minute cache again (0.35 and 0.38 M tokens, none read). With the notification turn that is 1.12 M of the 1.56 M cache-write tokens in the session.
+  - >-
+    One permission denial: 20 min before the end the agent tried to Write a "lesson" note into Claude Code's auto-memory directory under the cell's CLAUDE_CONFIG_DIR, outside the workspace, and the settings refused it. It went on without it. The design is unaffected.

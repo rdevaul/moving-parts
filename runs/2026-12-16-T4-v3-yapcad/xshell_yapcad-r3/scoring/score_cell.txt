@@ -1,0 +1,35 @@
+T4 cell: CELL/workspace
+
+Stage 0 gates:
+  [PASS] compiles
+  [PASS] determinism
+  [PASS] deliverables_present
+  [PASS] printed_parts_watertight_single_solid
+  [PASS] printed_parts_fit_bed
+  [PASS] bom_machine_checkable
+  [PASS] cots_standins_present
+
+Checks:
+  [PASS      ] kinematics_structure  
+  [FAIL      ] assembly_bodies_watertight  
+  [PASS      ] printed_parts_flat_on_bed  
+  [NOT_SCORED] kuka_dof  six actuated revolute joints in a KUKA chain (axis directions), plus the gripper
+  [PASS      ] fk_from_annotations  
+  [PASS      ] static_stability  
+  [PASS      ] total_mass  
+  [NOT_SCORED] interference_assembled_pose  the replay allows every contact present in the assembled pose; this check would judge those contacts (press fits, gear meshes) against intent
+  [NOT_SCORED] servo_mounting_pattern  COTS pattern check against cots/catalog.json
+  [NOT_SCORED] mass_per_part  the replay computes masses (see actuator_torque); no per-part pass condition yet
+  [PASS      ] actuator_torque  
+  [FAIL      ] reach_and_pour  
+  [PASS      ] range_of_motion  
+  [PASS      ] required_range_of_motion  
+  [PASS      ] static_loads_workspace  
+  [PASS      ] dynamic_loads  
+  [PASS      ] pour_precision  
+  [NOT_SCORED] deflection  first-order stiffness of forearm and elbow
+  [NOT_SCORED] design_intent  renders, BOM, annotations, NOTES.md
+  [INFO      ] dead_cuts_in_source  
+
+Gates 7/7, checks 11/13 scored, not scored: kuka_dof, interference_assembled_pose, servo_mounting_pattern, mass_per_part, deflection, design_intent
+VERDICT: FAIL

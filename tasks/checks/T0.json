@@ -1,0 +1,45 @@
+{
+  "schema": "cadbakeoff-checks/1",
+  "tier": "T0",
+  "brief": "tasks/briefs/T0.md",
+  "note": "Machine-readable form of the T0 brief's pass conditions. Tolerances come from the brief: +/-0.2 mm on dimensions and positions, +/-0.1 mm on hole diameters (+/-0.05 on radius). Hole radii are the clear radius of the faceted hole, as the prompt says.",
+  "bed_mm": [256, 256, 260],
+  "build_timeout_s": 1800,
+  "required": ["build.sh", "out/parts/clevis.stl", "out/renders/clevis.png", "NOTES.md"],
+  "checks": [
+    {"id": "watertight_single_solid", "stage": 0, "scorer": "islands", "file": "out/parts/clevis.stl"},
+    {"id": "fits_bed", "stage": 0, "scorer": "bed_fit", "file": "out/parts/clevis.stl"},
+
+    {"id": "overall_bbox", "stage": 1, "scorer": "bbox", "file": "out/parts/clevis.stl",
+     "min": [-30, -20, 0], "max": [30, 20, 40], "tol": 0.2},
+
+    {"id": "mount_hole_+22_+13", "stage": 1, "scorer": "bore", "file": "out/parts/clevis.stl",
+     "origin": [22, 13, 0], "dir": [0, 0, 1], "span": [0, 6], "radius": 2.75, "radius_tol": 0.05,
+     "max_radius": 6, "angle_tol_deg": 1.0},
+    {"id": "mount_hole_-22_+13", "stage": 1, "scorer": "bore", "file": "out/parts/clevis.stl",
+     "origin": [-22, 13, 0], "dir": [0, 0, 1], "span": [0, 6], "radius": 2.75, "radius_tol": 0.05,
+     "max_radius": 6, "angle_tol_deg": 1.0},
+    {"id": "mount_hole_+22_-13", "stage": 1, "scorer": "bore", "file": "out/parts/clevis.stl",
+     "origin": [22, -13, 0], "dir": [0, 0, 1], "span": [0, 6], "radius": 2.75, "radius_tol": 0.05,
+     "max_radius": 6, "angle_tol_deg": 1.0},
+    {"id": "mount_hole_-22_-13", "stage": 1, "scorer": "bore", "file": "out/parts/clevis.stl",
+     "origin": [-22, -13, 0], "dir": [0, 0, 1], "span": [0, 6], "radius": 2.75, "radius_tol": 0.05,
+     "max_radius": 6, "angle_tol_deg": 1.0},
+    {"id": "pin_bore", "stage": 1, "scorer": "bore", "file": "out/parts/clevis.stl",
+     "origin": [0, 0, 30], "dir": [1, 0, 0], "span": [-16, 16], "radius": 4.1, "radius_tol": 0.05,
+     "max_radius": 8, "angle_tol_deg": 1.0},
+
+    {"id": "plate_top_z6", "stage": 1, "scorer": "face", "file": "out/parts/clevis.stl",
+     "z": 6.0, "z_tol": 0.2, "facing": "up", "min_area_mm2": 1800,
+     "note": "nominal up-facing area at z = 6 is 2400 - 2 x 144 (ears) - 4 x 23.8 (holes) = 2017 mm^2"},
+    {"id": "flat_on_bed", "stage": 1, "scorer": "face", "file": "out/parts/clevis.stl",
+     "z": 0.0, "z_tol": 0.2, "facing": "down", "min_area_mm2": 1800},
+
+    {"id": "ear_gap_20", "stage": 1, "scorer": "todo", "why": "needs an X-normal face probe"},
+    {"id": "min_wall_2mm", "stage": 1, "scorer": "todo", "why": "no wall-thickness scorer yet"},
+    {"id": "ear_chamfers", "stage": 3, "scorer": "referee", "why": "judged from renders"},
+
+    {"id": "dead_cuts_in_source", "stage": 1, "scorer": "unused_bindings", "glob": ["*.py", "*.dsl"],
+     "diagnostic": true, "why": "diagnostic only (builder-mode false positives)"}
+  ]
+}

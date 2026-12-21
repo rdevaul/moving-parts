@@ -1,0 +1,15 @@
+{
+  "schema": "cadbakeoff-harness-pins/1",
+  "note": "The harness versions a cohort runs. Each run_cell.sh refuses a build that differs, unless UNPINNED=1 (recorded in run.json). Change a pin only at a cohort boundary, and say why here.",
+  "xshell": {
+    "repo": "https://github.com/rdevaul/xshell",
+    "commit": "4fd9a6e",
+    "note": "origin/main 2026-12-12, for the rerun of one cell of 2026-12-11-T4-v2 (xshell r3), an exception to changing pins only at a cohort boundary: #189 continues a turn after a tool call cut off by the output token limit (the first r3 ended after 20 minutes when one response hit max_output_tokens = 64000 inside a run_shell call; kept as xshell_yapcad-r3-void), and counts the tokens of a response that began and then failed (they were dropped, so usage.tokens undercounted). Also #187-#188, xshell-audit, a separate tool the cell's daemon does not use. max_output_tokens stays 64000. Previous pin 8c928af (2026-12-11): xshell r1 and r2 of 2026-12-11-T4-v2; #186 retries a provider request that failed for a transient reason, and #181-#185 (append-only history for Anthropic models, compaction events, cache_ttl auto, api_key_command, protocol negotiation). Before it 5e74ae1 (2026-12-07): the first v2 run, 2026-12-10-T4-v2, void (no AVX on the runner). Build it in XSHELL_REPO (~/Projects/xshell-cell), a worktree checked out at this commit."
+  },
+  "claude-code": {
+    "version": "2.1.332",
+    "install": "npm install --prefix ~/.cache/cadbakeoff/claude-code/2.1.332 @anthropic-ai/claude-code@2.1.332",
+    "bin": "~/.cache/cadbakeoff/claude-code/2.1.332/node_modules/.bin/claude",
+    "note": "For cohort v2: the version T4-05's repair round ran (its first pass ran 2.1.323; the Homebrew install had updated itself in between). Installed in a private prefix so neither Homebrew nor the auto-updater moves it; run_cell.sh sets DISABLE_AUTOUPDATER=1."
+  }
+}

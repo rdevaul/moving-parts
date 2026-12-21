@@ -1,0 +1,597 @@
+{
+ "errors": [],
+ "warnings": [
+  "coupled joints ['a1', 'p1'] are all actuated; 'p1' (fastest) taken as the motor",
+  "coupled joints ['a2', 'p2'] are all actuated; 'p2' (fastest) taken as the motor",
+  "coupled joints ['a3', 'p3'] are all actuated; 'p3' (fastest) taken as the motor",
+  "coupled joints ['a4', 'p4'] are all actuated; 'p4' (fastest) taken as the motor",
+  "coupled joints ['a6', 'p6'] are all actuated; 'p6' (fastest) taken as the motor"
+ ],
+ "allowed_contacts_assembled_pose": [
+  "a4_shaft / a4_pinion",
+  "bearing_625-1 / screw_m5x25",
+  "bearing_625-1 / washer_m5-1",
+  "bearing_625-1 / wrist",
+  "bearing_625-2 / insert_m5",
+  "bearing_625-2 / jaw_a",
+  "bearing_625-2 / screw_m5x16",
+  "bearing_625-2 / washer_m5-2",
+  "bearing_6806-1 / turret",
+  "bearing_6806-10 / a3_pinion",
+  "bearing_6806-2 / a1_gear",
+  "bearing_6806-2 / turret",
+  "bearing_6806-3 / a4_shaft",
+  "bearing_6806-4 / a4_shaft",
+  "bearing_6806-5 / tool_shaft",
+  "bearing_6806-6 / tool_shaft",
+  "bearing_6806-7 / a2_pinion",
+  "bearing_6806-8 / a2_pinion",
+  "bearing_6806-9 / a3_pinion",
+  "elbow_housing / a4_shaft",
+  "gripper_top / bearing_625-4",
+  "jaw_spacer / bearing_625-3",
+  "jaw_spacer / bearing_625-4",
+  "screw_m5x45 / bearing_625-3",
+  "screw_m5x45 / bearing_625-4",
+  "screw_m8x80-1 / bearing_608-1",
+  "screw_m8x80-1 / bearing_608-2",
+  "screw_m8x80-2 / bearing_608-3",
+  "screw_m8x80-2 / bearing_608-4",
+  "servo_mx106r-1 / a1_pinion",
+  "servo_mx106r-1 / screw_m2.5x10-10",
+  "servo_mx106r-1 / screw_m2.5x10-11",
+  "servo_mx106r-1 / screw_m2.5x10-12",
+  "servo_mx106r-1 / screw_m2.5x10-9",
+  "servo_mx106r-2 / a2_pinion",
+  "servo_mx106r-2 / screw_m2.5x10-13",
+  "servo_mx106r-2 / screw_m2.5x10-14",
+  "servo_mx106r-2 / screw_m2.5x10-15",
+  "servo_mx106r-2 / screw_m2.5x10-16",
+  "servo_mx106r-3 / a3_pinion",
+  "servo_mx106r-3 / screw_m2.5x10-17",
+  "servo_mx106r-3 / screw_m2.5x10-18",
+  "servo_mx106r-3 / screw_m2.5x10-19",
+  "servo_mx106r-3 / screw_m2.5x10-20",
+  "servo_mx106r-4 / a4_pinion",
+  "servo_mx106r-4 / screw_m2.5x10-21",
+  "servo_mx106r-4 / screw_m2.5x10-22",
+  "servo_mx106r-4 / screw_m2.5x10-23",
+  "servo_mx106r-4 / screw_m2.5x10-24",
+  "servo_mx106r-5 / screw_m2.5x10-1",
+  "servo_mx106r-5 / screw_m2.5x10-2",
+  "servo_mx106r-5 / screw_m2.5x10-3",
+  "servo_mx106r-5 / screw_m2.5x10-4",
+  "servo_mx106r-5 / wrist",
+  "servo_mx106r-6 / a6_pinion",
+  "servo_mx106r-6 / screw_m2.5x10-25",
+  "servo_mx106r-6 / screw_m2.5x10-26",
+  "servo_mx106r-6 / screw_m2.5x10-27",
+  "servo_mx106r-6 / screw_m2.5x10-28",
+  "servo_mx106r-7 / jaw_a",
+  "servo_mx106r-7 / screw_m2.5x10-5",
+  "servo_mx106r-7 / screw_m2.5x10-6",
+  "servo_mx106r-7 / screw_m2.5x10-7",
+  "servo_mx106r-7 / screw_m2.5x10-8",
+  "washer_m5-3 / bearing_625-3",
+  "washer_m8-1 / bearing_608-1",
+  "washer_m8-3 / bearing_608-2",
+  "washer_m8-4 / bearing_608-3",
+  "washer_m8-6 / bearing_608-4",
+  "wrist / tool_shaft"
+ ],
+ "bodies": 228,
+ "links": 14,
+ "body_kinds": {
+  "printed": 27,
+  "servo": 7,
+  "steel": 194
+ },
+ "fk_joints": 13,
+ "loop_closing_joints": [],
+ "motors": {
+  "p1": {
+   "a1": -0.3333,
+   "p1": 1.0
+  },
+  "p2": {
+   "a2": -0.2,
+   "p2": 1.0
+  },
+  "p3": {
+   "a3": -0.25,
+   "p3": 1.0
+  },
+  "p4": {
+   "a4": -0.5,
+   "p4": 1.0
+  },
+  "a5": {
+   "a5": 1.0
+  },
+  "p6": {
+   "a6": -1.0,
+   "p6": 1.0
+  },
+  "g1": {
+   "g1": 1.0,
+   "g2": -1.0
+  }
+ },
+ "samples": 73,
+ "substeps": 8,
+ "assumptions": {
+  "petg_g_cm3": 1.27,
+  "fill": 0.6,
+  "steel_g_cm3": 7.85,
+  "stall": {
+   "voltage_V": 12.0,
+   "current_A": 5.2,
+   "torque_Nm": 8.4
+  },
+  "stall_fraction": 0.8,
+  "ideal_gears": true
+ },
+ "support_polygon_mm": [
+  [
+   -286.42,
+   -261.601
+  ],
+  [
+   -286.337,
+   -263.469
+  ],
+  [
+   -286.102,
+   -265.401
+  ],
+  [
+   -285.709,
+   -267.345
+  ],
+  [
+   -285.341,
+   -268.688
+  ],
+  [
+   -284.785,
+   -270.317
+  ],
+  [
+   -284.01,
+   -272.132
+  ],
+  [
+   -283.085,
+   -273.897
+  ],
+  [
+   -281.952,
+   -275.686
+  ],
+  [
+   -281.092,
+   -276.85
+  ],
+  [
+   -279.87,
+   -278.292
+  ],
+  [
+   -278.991,
+   -279.206
+  ],
+  [
+   -277.656,
+   -280.432
+  ],
+  [
+   -276.37,
+   -281.459
+  ],
+  [
+   -275.356,
+   -282.177
+  ],
+  [
+   -273.954,
+   -283.052
+  ],
+  [
+   -272.316,
+   -283.922
+  ],
+  [
+   -270.701,
+   -284.635
+  ],
+  [
+   -268.636,
+   -285.357
+  ],
+  [
+   -266.703,
+   -285.857
+  ],
+  [
+   -265.345,
+   -286.111
+  ],
+  [
+   -263.843,
+   -286.303
+  ],
+  [
+   -262.285,
+   -286.406
+  ],
+  [
+   261.601,
+   -286.42
+  ],
+  [
+   263.469,
+   -286.337
+  ],
+  [
+   265.401,
+   -286.102
+  ],
+  [
+   267.345,
+   -285.709
+  ],
+  [
+   268.688,
+   -285.341
+  ],
+  [
+   270.317,
+   -284.785
+  ],
+  [
+   272.132,
+   -284.01
+  ],
+  [
+   273.897,
+   -283.085
+  ],
+  [
+   275.686,
+   -281.952
+  ],
+  [
+   276.85,
+   -281.092
+  ],
+  [
+   278.292,
+   -279.87
+  ],
+  [
+   279.206,
+   -278.991
+  ],
+  [
+   280.432,
+   -277.656
+  ],
+  [
+   281.459,
+   -276.37
+  ],
+  [
+   282.177,
+   -275.356
+  ],
+  [
+   283.052,
+   -273.954
+  ],
+  [
+   283.922,
+   -272.316
+  ],
+  [
+   284.635,
+   -270.701
+  ],
+  [
+   285.357,
+   -268.636
+  ],
+  [
+   285.857,
+   -266.703
+  ],
+  [
+   286.111,
+   -265.345
+  ],
+  [
+   286.303,
+   -263.843
+  ],
+  [
+   286.406,
+   -262.285
+  ],
+  [
+   286.42,
+   261.601
+  ],
+  [
+   286.337,
+   263.469
+  ],
+  [
+   286.102,
+   265.401
+  ],
+  [
+   285.709,
+   267.345
+  ],
+  [
+   285.341,
+   268.688
+  ],
+  [
+   284.785,
+   270.317
+  ],
+  [
+   284.01,
+   272.132
+  ],
+  [
+   283.085,
+   273.897
+  ],
+  [
+   281.952,
+   275.686
+  ],
+  [
+   281.092,
+   276.85
+  ],
+  [
+   279.87,
+   278.292
+  ],
+  [
+   278.991,
+   279.206
+  ],
+  [
+   277.656,
+   280.432
+  ],
+  [
+   276.37,
+   281.459
+  ],
+  [
+   275.356,
+   282.177
+  ],
+  [
+   273.954,
+   283.052
+  ],
+  [
+   272.316,
+   283.922
+  ],
+  [
+   270.701,
+   284.635
+  ],
+  [
+   268.636,
+   285.357
+  ],
+  [
+   266.703,
+   285.857
+  ],
+  [
+   265.345,
+   286.111
+  ],
+  [
+   263.843,
+   286.303
+  ],
+  [
+   262.285,
+   286.406
+  ],
+  [
+   -261.601,
+   286.42
+  ],
+  [
+   -263.469,
+   286.337
+  ],
+  [
+   -265.401,
+   286.102
+  ],
+  [
+   -267.345,
+   285.709
+  ],
+  [
+   -268.688,
+   285.341
+  ],
+  [
+   -270.317,
+   284.785
+  ],
+  [
+   -272.132,
+   284.01
+  ],
+  [
+   -273.897,
+   283.085
+  ],
+  [
+   -275.686,
+   281.952
+  ],
+  [
+   -276.85,
+   281.092
+  ],
+  [
+   -278.292,
+   279.87
+  ],
+  [
+   -279.206,
+   278.991
+  ],
+  [
+   -280.432,
+   277.656
+  ],
+  [
+   -281.459,
+   276.37
+  ],
+  [
+   -282.177,
+   275.356
+  ],
+  [
+   -283.052,
+   273.954
+  ],
+  [
+   -283.922,
+   272.316
+  ],
+  [
+   -284.635,
+   270.701
+  ],
+  [
+   -285.357,
+   268.636
+  ],
+  [
+   -285.857,
+   266.703
+  ],
+  [
+   -286.111,
+   265.345
+  ],
+  [
+   -286.303,
+   263.843
+  ],
+  [
+   -286.406,
+   262.285
+  ]
+ ],
+ "load_case": {
+  "tool_point": [
+   778.0,
+   0.0,
+   250.0
+  ],
+  "radius_mm": 778.0,
+  "load_g": 1000.0,
+  "motor_torque_Nm": {
+   "p1": 0.0,
+   "p2": -3.619,
+   "p3": -2.076,
+   "p4": -0.005,
+   "a5": 2.352,
+   "p6": -0.002,
+   "g1": 0.0
+  },
+  "prismatic_motors_N": [],
+  "max_pct_stall": 43.1,
+  "stability_margin_mm": 130.5,
+  "system_mass_kg": 11.262
+ },
+ "collisions": {},
+ "limit_violations": [],
+ "grasp": {
+  "links_in_contact": [
+   "jaw_a",
+   "jaw_b"
+  ],
+  "bodies": {
+   "jaw_a": [
+    "jaw_a"
+   ],
+   "jaw_b": [
+    "jaw_b"
+   ]
+  },
+  "tol_mm": 1.0
+ },
+ "pour": {
+  "max_tilt_deg": 125.0,
+  "min_tilt_deg": 110.0,
+  "spill_tilt_deg": 70.0,
+  "rim_margin_mm": 5.0,
+  "violations": [],
+  "peak_motor": {
+   "pct_stall": 27.2,
+   "at": "grasp@1.00",
+   "motor": "p2"
+  },
+  "min_stability_margin": {
+   "mm": 186.9,
+   "at": "grasp@1.00"
+  }
+ },
+ "tool_point_claim_max_error_mm": 0.071,
+ "checks": {
+  "no_collisions": true,
+  "within_limits": true,
+  "grasp_contact": true,
+  "pour_reaches_min_tilt": true,
+  "pour_mouth_over_cup": true,
+  "fk_matches_claims": true,
+  "load_at_0.75m": true,
+  "torque_within_stall": true,
+  "stable": true
+ },
+ "groups": {
+  "reach_and_pour": true,
+  "fk_from_annotations": true,
+  "actuator_torque": true,
+  "static_stability": true
+ },
+ "group_checks": {
+  "reach_and_pour": [
+   "no_collisions",
+   "within_limits",
+   "grasp_contact",
+   "pour_reaches_min_tilt",
+   "pour_mouth_over_cup"
+  ],
+  "fk_from_annotations": [
+   "fk_matches_claims"
+  ],
+  "actuator_torque": [
+   "load_at_0.75m",
+   "torque_within_stall"
+  ],
+  "static_stability": [
+   "stable"
+  ]
+ },
+ "pass": true
+}

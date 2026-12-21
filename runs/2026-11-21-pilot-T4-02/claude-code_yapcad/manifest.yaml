@@ -1,0 +1,51 @@
+run_id: 2026-11-21-pilot-T4-02
+kind: pilot            # T4 rerun under the 5 h limit, scored with the arm simulation; one rep
+cohort: v1-draft
+tier: T4
+regression: skip       # two ~17 min builds at 17 processes: 1860 s wall, 4.3 h CPU (user + sys), 6.9 GB peak RSS each; too big for a 2-vCPU, 7 GB CI runner
+cell:
+  model: Class F frontier model passed to the harness as --model opus (exact id in the run transcript, kept out of git)
+  model_class: F
+  effort: default
+  harness: claude-code
+  harness_version: 2.1.323 (Claude Code)
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus
+    --settings harness-settings.json --setting-sources "" --add-dir NUMBA_CACHE_DIR
+    --strict-mcp-config --max-turns 500 --max-budget-usd 250 --output-format stream-json
+    --verbose, under timeout 18000
+  isolation: >-
+    Claude Code sandbox (macOS Seatbelt): Bash has no network (allowedDomains empty,
+    unsandboxed commands not allowed); WebFetch/WebSearch denied; writes confined to the
+    workspace and the cell's numba cache; reads of ~/Projects, the caller's Claude config,
+    the run's repo-state snapshot, sibling cells, other Claude Code tmp project dirs and
+    claude-named /tmp entries denied for Read and Bash (both /tmp and /private/tmp spellings).
+    Fresh CLAUDE_CONFIG_DIR, no MCP servers, no user/project settings; only the caller's
+    apiKeyHelper and env carried over. Verified with a probe before the cell: network, ~/Projects
+    and the sibling cell denied; names of entries in /tmp still listable, contents not.
+  toolset: yapcad
+  toolset_version: ca973e0d95fd0dc7f5e412c685f47da9445c0787 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+prompt: tasks/assemble.py T4 yapcad as committed in 4b50935 (assembled from fbd3c9c plus the then-uncommitted changes; the hash matches)
+prompt_sha256: 9f202ca506f0b1474c8adc0edf07b4e41448425ef2752702d78cb7e83bb706ca
+reps: 1
+started_utc: 2026-11-22T05:20:05Z
+finished_utc: 2026-11-22T07:41:44Z
+exit: 0 (the agent finished; 2 h 22 min of the 5 h limit)
+agent:
+  wall_clock_s: 8499
+  api_s: 6810
+  turns: 95               # 91 + 3 + 1: background-task completions re-entered the loop
+  tool_calls: {Bash: 71, Read: 11, Write: 7, Edit: 1, Monitor: 1, ToolSearch: 1}
+  permission_denials: 0
+  cost_usd: 11.75
+scoring:
+  score_cell: >-
+    PASS at c2be917: gates 7/7, checks 11/11 scored (scoring/score_cell.json). A full build
+    takes 1038 s; determinism holds over 192 files. pour_precision passes: worst budget
+    17.2 mm against the 28 mm limit (9.0 planned + 2.8 tracking + 5.4 backlash).
+  before_rom_fix: >-
+    the first scoring, at 4b50935, failed range_of_motion on a scorer bug (a joint free all
+    the way round, swept from a non-zero start, was given a +-180 deg window around the start);
+    fixed in 8dbaebe (scoring/score_cell.before-rom-fix.json)

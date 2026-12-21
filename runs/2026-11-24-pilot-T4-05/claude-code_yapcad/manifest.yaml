@@ -1,0 +1,79 @@
+run_id: 2026-11-24-pilot-T4-05
+kind: pilot            # xshell then Claude Code in sequence, same prompt and endpoint; one rep each
+cohort: v1-draft
+tier: T4
+regression: skip       # one build is 1123 s at 4+ processes; too big for the CI runner (as pilot 02)
+cell:
+  model: Class F frontier model passed to the harness as --model opus, the same model as pilot 02 (exact id in the run transcript, kept out of git)
+  model_class: F
+  effort: default      # medium, per Claude Code's session logs; xshell_yapcad sets medium to match
+  harness: claude-code
+  harness_version: 2.1.323 (Claude Code), the same as pilot 02
+  harness_invocation: >-
+    KEY_ENV=... harnesses/claude-code/run_cell.sh CELL at a480338, i.e. claude -p PROMPT --model
+    opus --settings harness-settings.json --setting-sources "" --add-dir NUMBA_CACHE_DIR
+    --strict-mcp-config --max-turns 500 --max-budget-usd 250 --output-format stream-json
+    --verbose, under timeout 18000
+  auth: >-
+    An API key, passed as ANTHROPIC_API_KEY to Claude Code only, to the direct API endpoint (the
+    same endpoint as xshell_yapcad). Pilot 02 went through a gateway with a login helper. The
+    caller's other ANTHROPIC_* variables were unset; the key was scrubbed from Bash's
+    environment (CLAUDE_CODE_SUBPROCESS_ENV_SCRUB).
+  isolation: >-
+    As pilot 02: Claude Code sandbox (macOS Seatbelt), no network for Bash, WebFetch/WebSearch
+    denied, writes confined to the workspace and the numba cache, reads of ~/Projects, the Claude
+    config dirs, sibling cells and claude-named /tmp entries denied. Fresh CLAUDE_CONFIG_DIR, no
+    MCP servers, no user/project settings. Verified with two probes before the cell (probes/):
+    the key authenticates, and neither the key nor any routing variable is visible to Bash.
+  toolset: yapcad
+  toolset_version: ca973e0d95fd0dc7f5e412c685f47da9445c0787 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+prompt: tasks/assemble.py T4 yapcad at dedc76c (same text as xshell_yapcad and pilot 04; pilot 02's prompt predates c2be917's pour_precision criterion)
+prompt_sha256: 627c88a24b635850b35d3d6d0358e30a14eb3b59b6d65ea92e179a44dc252a44
+reps: 1
+started_utc: 2026-11-25T06:31:25Z
+finished_utc: 2026-11-25T07:57:12Z
+exit: 0 (the agent finished; 1 h 26 min of the 5 h limit)
+agent:
+  wall_clock_s: 5147
+  api_s: 2236
+  turns: 80               # 70 + 7 + 3: background-task completions re-entered the loop
+  tool_calls: {Bash: 63, Read: 6, Write: 6, Monitor: 1, ToolSearch: 1}
+  background_tasks: 22
+  permission_denials: 1   # Monitor: "a while or until loop in this command can't be checked before it runs"
+  tokens: {input: 152, output: 215507, thinking: 139902, cache_read: 16670041, cache_write_5m: 1894518}
+  cost_usd: 17.12         # Claude Code's own figure at list prices: output 4.31, cache writes 9.47, cache reads 3.33
+scoring:
+  score_cell: >-
+    FAIL at a480338 (no scorer change since c2be917): gates 7/7, checks 9/11 scored
+    (scoring/score_cell.json). A full build takes 1123 s; determinism holds over 205 files.
+    Failing: reach_and_pour (servo_mx106r-7, the gripper servo, collides with jaw_2 from ready to
+    approach with the jaws open at g1 = -14 deg; at the grasp, g1 = 0, neither jaw touches the
+    bottle); range_of_motion (g1 declared from -20 deg, jaw_2 meets the servo past -12).
+    pour_precision passes: worst budget 12.8 mm against the 28 mm limit (0.0 planned + 7.1
+    tracking + 5.7 backlash).
+  simulator: >-
+    Scored with the simulator's environment rebuilt at ~/.cache/cadbakeoff/simenv (the same
+    package versions) after macOS's /tmp cleanup broke /tmp/simenv; an interrupted first scoring
+    was discarded. The rebuilt environment reproduces xshell_yapcad's simulation figures exactly.
+repair_rounds:
+  - round: 1
+    mode: fresh          # the same mode as the xshell cell
+    date_utc: 2026-12-08T00:20:26Z
+    invocation: REPAIR_MODE=fresh KEY_ENV=... harnesses/claude-code/run_cell.sh CELL --repair 1 (a6155c2); limits 1 h, 150 turns, $60
+    harness_version: 2.1.332 (Claude Code); the first pass ran 2.1.323, and the harness does not pin it
+    wall_clock_s: 2052
+    turns: 34
+    tool_calls: 35       # Bash 30 (2 in the background), Edit 1, Read 1, ToolSearch 1, ScheduleWakeup 2
+    cost_usd: 2.15       # Claude Code's own figure; 249K of the cache writes were 5-minute entries
+    score_cell: >-
+      PASS: gates 7/7, checks 11/11 scored (repair-1/score_cell.json). Fixed reach_and_pour and
+      range_of_motion; nothing that passed before fails. The scorer's build time is not comparable
+      (machine under load).
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    Two attempts before this one failed authentication within a second, before any model
+    request: the harness did not yet take KEY_ENV, and the caller's settings had no login helper.
+    They are kept in the cell directory as void-attempt-1 and void-attempt-2.

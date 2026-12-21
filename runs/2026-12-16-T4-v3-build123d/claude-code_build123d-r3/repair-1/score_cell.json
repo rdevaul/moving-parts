@@ -1,0 +1,1877 @@
+{
+  "workspace": "CELL/workspace",
+  "checks_file": "tasks/checks/T4.json",
+  "tier": "T4",
+  "source_only": false,
+  "left_out_of_clean_copy": [
+    "build_cache",
+    "cots/__pycache__",
+    "src/__pycache__"
+  ],
+  "gates": {
+    "compiles": {
+      "status": "pass",
+      "detail": {
+        "exit_code": 0,
+        "seconds": 1211.67,
+        "stderr_tail": ""
+      }
+    },
+    "determinism": {
+      "status": "pass",
+      "detail": {
+        "rebuilds_differ": [],
+        "rebuild_differs_from_shipped": [],
+        "files": 275,
+        "stl_geometry_of_differing_files": {}
+      }
+    },
+    "deliverables_present": {
+      "status": "pass",
+      "detail": {
+        "missing": []
+      }
+    },
+    "printed_parts_watertight_single_solid": {
+      "status": "pass",
+      "detail": {
+        "files": 17,
+        "failed": [],
+        "min_files": 1,
+        "per_file": "all pass"
+      }
+    },
+    "printed_parts_fit_bed": {
+      "status": "pass",
+      "detail": {
+        "files": 17,
+        "failed": [],
+        "min_files": 1,
+        "per_file": "all pass"
+      }
+    },
+    "bom_machine_checkable": {
+      "status": "pass",
+      "detail": {
+        "pass": true,
+        "rows": 19,
+        "errors": []
+      }
+    },
+    "cots_standins_present": {
+      "status": "pass",
+      "detail": {
+        "pass": true,
+        "items_short": {}
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "kinematics_structure",
+      "stage": 1,
+      "scorer": "kinematics",
+      "status": "pass",
+      "detail": {
+        "links": 12,
+        "joints": 11,
+        "root": "base",
+        "actuated_joints": [
+          "a1",
+          "a2_motor",
+          "a3_motor",
+          "a4",
+          "a5",
+          "a6",
+          "g1"
+        ],
+        "mimic_joints": [
+          "a2",
+          "a3",
+          "jaw_a",
+          "jaw_b"
+        ],
+        "closed_loops": 0,
+        "errors": []
+      }
+    },
+    {
+      "id": "assembly_bodies_watertight",
+      "stage": 1,
+      "scorer": "islands",
+      "status": "pass",
+      "detail": {
+        "files": 227,
+        "failed": [],
+        "min_files": 1,
+        "per_file": "all pass"
+      }
+    },
+    {
+      "id": "printed_parts_flat_on_bed",
+      "stage": 1,
+      "scorer": "face",
+      "status": "pass",
+      "detail": {
+        "files": 17,
+        "failed": [],
+        "min_files": 1,
+        "per_file": "all pass"
+      }
+    },
+    {
+      "id": "kuka_dof",
+      "stage": 1,
+      "scorer": "todo",
+      "status": "not_scored",
+      "why": "six actuated revolute joints in a KUKA chain (axis directions), plus the gripper"
+    },
+    {
+      "id": "fk_from_annotations",
+      "stage": 1,
+      "scorer": "replay",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "fk_matches_claims": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "static_stability",
+      "stage": 1,
+      "scorer": "replay",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "stable": true
+        },
+        "errors": [],
+        "warnings": [],
+        "support_polygon_mm": [
+          [
+            -243.952,
+            -229.81
+          ],
+          [
+            -229.81,
+            -243.952
+          ],
+          [
+            229.81,
+            -243.952
+          ],
+          [
+            243.952,
+            -229.81
+          ],
+          [
+            243.952,
+            229.81
+          ],
+          [
+            229.81,
+            243.952
+          ],
+          [
+            -229.81,
+            243.952
+          ],
+          [
+            -243.952,
+            229.81
+          ]
+        ]
+      }
+    },
+    {
+      "id": "total_mass",
+      "stage": 1,
+      "scorer": "replay",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "robot_mass_within_10kg": true
+        },
+        "errors": [],
+        "warnings": [],
+        "load_case": {
+          "tool_point": [
+            747.0,
+            -70.0,
+            205.0
+          ],
+          "radius_mm": 750.3,
+          "load_g": 1000.0,
+          "motor_torque_Nm": {
+            "a1": 0.0,
+            "a2_motor": -4.097,
+            "a3_motor": 2.293,
+            "a4": -0.031,
+            "a5": 2.639,
+            "a6": 0.0,
+            "g1": -0.0
+          },
+          "prismatic_motors_N": [],
+          "max_pct_stall": 48.8,
+          "stability_margin_mm": 81.6,
+          "system_mass_kg": 9.985,
+          "robot_mass_kg": 8.985,
+          "max_robot_mass_kg": 10.0
+        }
+      }
+    },
+    {
+      "id": "interference_assembled_pose",
+      "stage": 1,
+      "scorer": "todo",
+      "status": "not_scored",
+      "why": "the replay allows every contact present in the assembled pose; this check would judge those contacts (press fits, gear meshes) against intent"
+    },
+    {
+      "id": "servo_mounting_pattern",
+      "stage": 1,
+      "scorer": "todo",
+      "status": "not_scored",
+      "why": "COTS pattern check against cots/catalog.json"
+    },
+    {
+      "id": "mass_per_part",
+      "stage": 1,
+      "scorer": "todo",
+      "status": "not_scored",
+      "why": "the replay computes masses (see actuator_torque); no per-part pass condition yet"
+    },
+    {
+      "id": "actuator_torque",
+      "stage": 2,
+      "scorer": "replay",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "load_at_0.75m": true,
+          "torque_within_stall": true
+        },
+        "errors": [],
+        "warnings": [],
+        "load_case": {
+          "tool_point": [
+            747.0,
+            -70.0,
+            205.0
+          ],
+          "radius_mm": 750.3,
+          "load_g": 1000.0,
+          "motor_torque_Nm": {
+            "a1": 0.0,
+            "a2_motor": -4.097,
+            "a3_motor": 2.293,
+            "a4": -0.031,
+            "a5": 2.639,
+            "a6": 0.0,
+            "g1": -0.0
+          },
+          "prismatic_motors_N": [],
+          "max_pct_stall": 48.8,
+          "stability_margin_mm": 81.6,
+          "system_mass_kg": 9.985,
+          "robot_mass_kg": 8.985,
+          "max_robot_mass_kg": 10.0
+        },
+        "motors": {
+          "a1": {
+            "a1": 1.0
+          },
+          "a2_motor": {
+            "a2_motor": 1.0,
+            "a2": -0.25
+          },
+          "a3_motor": {
+            "a3": 0.3,
+            "a3_motor": 1.0
+          },
+          "a4": {
+            "a4": 1.0
+          },
+          "a5": {
+            "a5": 1.0
+          },
+          "a6": {
+            "a6": 1.0
+          },
+          "g1": {
+            "g1": 1.0,
+            "jaw_a": 0.3142,
+            "jaw_b": 0.3142
+          }
+        },
+        "assumptions": {
+          "petg_g_cm3": 1.27,
+          "fill": 0.6,
+          "steel_g_cm3": 7.85,
+          "stall": {
+            "voltage_V": 12.0,
+            "current_A": 5.2,
+            "torque_Nm": 8.4
+          },
+          "stall_fraction": 0.8,
+          "ideal_gears": true
+        }
+      }
+    },
+    {
+      "id": "reach_and_pour",
+      "stage": 2,
+      "scorer": "replay",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "no_collisions": true,
+          "within_limits": true,
+          "grasp_contact": true,
+          "pour_reaches_min_tilt": true,
+          "pour_mouth_over_cup": true
+        },
+        "errors": [],
+        "warnings": [],
+        "grasp": {
+          "links_in_contact": [
+            "jaw_a",
+            "jaw_b"
+          ],
+          "bodies": {
+            "jaw_a": [
+              "gripper_jaw-1"
+            ],
+            "jaw_b": [
+              "gripper_jaw-2"
+            ]
+          },
+          "tol_mm": 1.0
+        },
+        "pour": {
+          "max_tilt_deg": 125.0,
+          "min_tilt_deg": 110.0,
+          "spill_tilt_deg": 70.0,
+          "rim_margin_mm": 5.0,
+          "violations": [],
+          "peak_motor": {
+            "pct_stall": 27.0,
+            "at": "start@1.00",
+            "motor": "a2_motor"
+          },
+          "min_stability_margin": {
+            "mm": 146.2,
+            "at": "raise@0.12"
+          }
+        },
+        "collisions": {}
+      }
+    },
+    {
+      "id": "range_of_motion",
+      "stage": 2,
+      "scorer": "sim",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "declared_limits_self_collision_free": true
+        },
+        "errors": [],
+        "warnings": [
+          "g1: pinion not parallel to jaw_a; mesh force not computed"
+        ],
+        "rom_sweeps": {
+          "a1": {
+            "declared": [
+              -170.0,
+              170.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "self_free": [
+              -170.0,
+              170.0
+            ],
+            "full_turn": true,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": true
+          },
+          "a2": {
+            "declared": [
+              -42.0,
+              140.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": 179.0,
+              "self_pairs": [
+                [
+                  "turret_base",
+                  "ua_shoulder"
+                ]
+              ],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": -47.0,
+              "self_pairs": [
+                [
+                  "base_plate",
+                  "elbow_gear"
+                ]
+              ],
+              "table_contact_at": -13.0,
+              "table_bodies": [
+                "gripper_jaw-1",
+                "gripper_jaw-2"
+              ]
+            },
+            "self_free": [
+              -46.0,
+              178.0
+            ],
+            "full_turn": false,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": false
+          },
+          "a3": {
+            "declared": [
+              -118.0,
+              160.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": 166.0,
+              "self_pairs": [
+                [
+                  "turret_cheek_l",
+                  "forearm_tube"
+                ]
+              ],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": -121.0,
+              "self_pairs": [
+                [
+                  "base_plate",
+                  "forearm_tube"
+                ]
+              ],
+              "table_contact_at": -20.0,
+              "table_bodies": [
+                "gripper_jaw-2"
+              ]
+            },
+            "self_free": [
+              -120.0,
+              165.0
+            ],
+            "full_turn": false,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": false
+          },
+          "a4": {
+            "declared": [
+              -170.0,
+              170.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "self_free": [
+              -170.0,
+              170.0
+            ],
+            "full_turn": true,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": true
+          },
+          "a5": {
+            "declared": [
+              -104.0,
+              104.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": 109.0,
+              "self_pairs": [
+                [
+                  "forearm_tube",
+                  "wrist_bracket"
+                ]
+              ],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": -109.0,
+              "self_pairs": [
+                [
+                  "forearm_tube",
+                  "wrist_bracket"
+                ]
+              ],
+              "table_contact_at": -48.0,
+              "table_bodies": [
+                "gripper_jaw-2"
+              ]
+            },
+            "self_free": [
+              -108.0,
+              108.0
+            ],
+            "full_turn": false,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": false
+          },
+          "a6": {
+            "declared": [
+              -170.0,
+              170.0
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "self_free": [
+              -170.0,
+              170.0
+            ],
+            "full_turn": true,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": true
+          },
+          "jaw_a": {
+            "declared": [
+              -2.356194,
+              31.415927
+            ],
+            "from": 0.0,
+            "upper": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "lower": {
+              "self_collision_at": null,
+              "self_pairs": [],
+              "table_contact_at": null,
+              "table_bodies": []
+            },
+            "self_free": [
+              -179.0,
+              179.0
+            ],
+            "full_turn": false,
+            "declared_inside_self_free": true,
+            "declared_clear_of_table": true
+          }
+        },
+        "rom_samples": {
+          "samples": 600,
+          "dofs": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6"
+          ],
+          "self_collision_fraction": 0.133,
+          "table_contact_fraction": 0.253,
+          "free": 434,
+          "colliding_link_pairs": {
+            "base / forearm": 189,
+            "turret / wrist": 93,
+            "gripper / turret": 92,
+            "base / forearm_roll": 50,
+            "base / gripper": 41,
+            "base / gripper_pinion": 38,
+            "gripper_pinion / turret": 35,
+            "base / upper_arm": 31,
+            "a3_pinion / base": 21,
+            "base / jaw_a": 21
+          }
+        }
+      }
+    },
+    {
+      "id": "required_range_of_motion",
+      "stage": 2,
+      "scorer": "sim",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "rom_base_and_roll_spans": true,
+          "rom_shoulder_upright": true,
+          "rom_wrist_pitch_both_ways": true,
+          "pose_folded": true,
+          "pose_top_pick": true
+        },
+        "errors": [],
+        "warnings": [
+          "g1: pinion not parallel to jaw_a; mesh force not computed"
+        ],
+        "rom_required": {
+          "spans_deg": {
+            "a1": {
+              "declared": 340.0,
+              "required": 300.0
+            },
+            "a4": {
+              "declared": 340.0,
+              "required": 300.0
+            },
+            "a6": {
+              "declared": 340.0,
+              "required": 300.0
+            }
+          },
+          "shoulder": {
+            "declared_span_deg": 182.0,
+            "required_span_deg": 150.0,
+            "upper_arm_nearest_vertical_deg": 0.0,
+            "at_a2_deg": 90.0
+          },
+          "wrist": {
+            "pitch_range_deg": [
+              -104.0,
+              104.0
+            ],
+            "required_deg": [
+              -90.0,
+              90.0
+            ],
+            "at_load_pose_deg": 0.0
+          },
+          "pose_folded": {
+            "elbow_included_deg": 35.0,
+            "required_max_deg": 40.0,
+            "tool_point": [
+              69.64,
+              -70.0,
+              563.09
+            ],
+            "self_collisions": [],
+            "surface_contact": [],
+            "outside_limits": []
+          },
+          "pose_top_pick": {
+            "tool_axis_from_down_deg": 0.0,
+            "required_max_deg": 5.0,
+            "radius_error_mm": -0.0,
+            "height_error_mm": 0.0,
+            "tol_mm": 2.0,
+            "tool_point": [
+              300.0,
+              0.0,
+              100.0
+            ],
+            "self_collisions": [],
+            "surface_contact": [],
+            "outside_limits": []
+          }
+        }
+      }
+    },
+    {
+      "id": "static_loads_workspace",
+      "stage": 2,
+      "scorer": "sim",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "static_torque_1kg_whole_workspace": true,
+          "static_tipping_whole_workspace": true,
+          "horn_radial_static": true
+        },
+        "errors": [],
+        "warnings": [
+          "g1: pinion not parallel to jaw_a; mesh force not computed"
+        ],
+        "statics_1kg_over_workspace": {
+          "poses": 435,
+          "motors": {
+            "a1": {
+              "max_Nm": 0.0
+            },
+            "a2_motor": {
+              "max_Nm": 4.097,
+              "pct_stall": 48.8,
+              "tool_radius_mm": 750.3,
+              "pose": {
+                "a1": 0.0,
+                "a2": 0.0,
+                "a3": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0
+              }
+            },
+            "a3_motor": {
+              "max_Nm": 2.293,
+              "pct_stall": 27.3,
+              "tool_radius_mm": 750.3,
+              "pose": {
+                "a1": 0.0,
+                "a2": 0.0,
+                "a3": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0
+              }
+            },
+            "a4": {
+              "max_Nm": 2.6,
+              "pct_stall": 30.9,
+              "tool_radius_mm": 620.0,
+              "pose": {
+                "a1": 64.7,
+                "a2": -19.1,
+                "a3": 24.3,
+                "a4": 92.3,
+                "a5": 81.6,
+                "a6": -58.5
+              }
+            },
+            "a5": {
+              "max_Nm": 2.639,
+              "pct_stall": 31.4,
+              "tool_radius_mm": 750.3,
+              "pose": {
+                "a1": 0.0,
+                "a2": 0.0,
+                "a3": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0
+              }
+            },
+            "a6": {
+              "max_Nm": 0.031,
+              "pct_stall": 0.4,
+              "tool_radius_mm": 266.9,
+              "pose": {
+                "a1": 125.4,
+                "a2": 23.1,
+                "a3": 69.1,
+                "a4": -125.2,
+                "a5": -93.7,
+                "a6": 93.0
+              }
+            },
+            "g1": {
+              "max_Nm": 0.0,
+              "pct_stall": 0.0,
+              "tool_radius_mm": 337.9,
+              "pose": {
+                "a1": -77.8,
+                "a2": 76.5,
+                "a3": 69.6,
+                "a4": 32.2,
+                "a5": 78.6,
+                "a6": 36.4
+              }
+            }
+          },
+          "joints": {
+            "a1": {
+              "axial_N": 47.3,
+              "radial_N": 0.0,
+              "bending_Nm": 16.07
+            },
+            "a2": {
+              "axial_N": 0.0,
+              "radial_N": 36.7,
+              "bending_Nm": 4.64
+            },
+            "a3": {
+              "axial_N": 0.0,
+              "radial_N": 28.3,
+              "bending_Nm": 4.58
+            },
+            "a4": {
+              "axial_N": 18.9,
+              "radial_N": 18.9,
+              "bending_Nm": 5.33
+            },
+            "a5": {
+              "axial_N": 16.0,
+              "radial_N": 16.1,
+              "bending_Nm": 2.64
+            },
+            "a6": {
+              "axial_N": 13.5,
+              "radial_N": 13.5,
+              "bending_Nm": 2.5
+            },
+            "jaw_a": {
+              "axial_N": 0.3,
+              "radial_N": 0.3,
+              "bending_Nm": 0.0
+            },
+            "jaw_b": {
+              "axial_N": 0.3,
+              "radial_N": 0.3,
+              "bending_Nm": 0.0
+            }
+          },
+          "horn": {
+            "a2_motor": {
+              "max_N": 242.2,
+              "pose": {
+                "a1": 0.0,
+                "a2": 0.0,
+                "a3": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0
+              }
+            },
+            "a3_motor": {
+              "max_N": 135.6,
+              "pose": {
+                "a1": 0.0,
+                "a2": 0.0,
+                "a3": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0
+              }
+            }
+          },
+          "cop_margin_mm": 81.6
+        },
+        "gears": {
+          "a2_motor": {
+            "output": "a2",
+            "pitch_radius_mm": 18.0,
+            "reduction": 4.0,
+            "outboard_bearings": [
+              "bearing_6001-1"
+            ],
+            "horn_only": false
+          },
+          "a3_motor": {
+            "output": "a3",
+            "pitch_radius_mm": 18.0,
+            "reduction": 3.3333,
+            "outboard_bearings": [
+              "bearing_6001-2"
+            ],
+            "horn_only": false
+          }
+        },
+        "limits": {
+          "stall_Nm": 8.4,
+          "torque_limit_Nm": 6.72,
+          "no_load_rad_s": 4.712,
+          "horn_radial_N": 40,
+          "voltage_V": 12.0
+        }
+      }
+    },
+    {
+      "id": "dynamic_loads",
+      "stage": 2,
+      "scorer": "sim",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "dynamic_feasible": true,
+          "dynamic_tipping": true,
+          "horn_radial_dynamic": true
+        },
+        "errors": [],
+        "warnings": [
+          "g1: pinion not parallel to jaw_a; mesh force not computed"
+        ],
+        "dynamics": {
+          "pour": {
+            "feasible": true,
+            "duration_s": 18.04,
+            "time_scale": 2.261,
+            "peak_utilisation": 0.732,
+            "limiting_motor": "a1",
+            "motors": {
+              "a1": {
+                "utilisation": 0.732,
+                "t_s": 8.088,
+                "torque_Nm": -4.41,
+                "speed_rad_s": -1.333,
+                "peak_speed_frac_no_load": 0.442
+              },
+              "a2_motor": {
+                "utilisation": 0.646,
+                "t_s": 1.718,
+                "torque_Nm": -3.062,
+                "speed_rad_s": -2.052,
+                "peak_speed_frac_no_load": 0.442
+              },
+              "a3_motor": {
+                "utilisation": 0.194,
+                "t_s": 0.664,
+                "torque_Nm": 1.63,
+                "speed_rad_s": -0.683,
+                "peak_speed_frac_no_load": 0.442
+              },
+              "a4": {
+                "utilisation": 0.186,
+                "t_s": 5.17,
+                "torque_Nm": -1.563,
+                "speed_rad_s": 1.15,
+                "peak_speed_frac_no_load": 0.423
+              },
+              "a5": {
+                "utilisation": 0.254,
+                "t_s": 4.386,
+                "torque_Nm": 1.607,
+                "speed_rad_s": 1.157,
+                "peak_speed_frac_no_load": 0.331
+              },
+              "a6": {
+                "utilisation": 0.058,
+                "t_s": 13.282,
+                "torque_Nm": 0.395,
+                "speed_rad_s": 0.884,
+                "peak_speed_frac_no_load": 0.442
+              },
+              "g1": {
+                "utilisation": 0.014,
+                "t_s": 8.324,
+                "torque_Nm": -0.115,
+                "speed_rad_s": -0.18,
+                "peak_speed_frac_no_load": 0.078
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 192.5,
+              "a3_motor": 96.4
+            },
+            "cop_margin_mm": 108.5,
+            "forward": {
+              "tool_error_max_mm": 3.42,
+              "tool_error_final_mm": 2.56,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 21.253
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.64
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.369
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.305
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "carried_kg": 0.52
+          },
+          "move_a1_1kg": {
+            "feasible": true,
+            "duration_s": 3.25,
+            "time_scale": 1.419,
+            "peak_utilisation": 0.676,
+            "limiting_motor": "a1",
+            "motors": {
+              "a1": {
+                "utilisation": 0.676,
+                "t_s": 1.032,
+                "torque_Nm": 2.672,
+                "speed_rad_s": 2.496,
+                "peak_speed_frac_no_load": 0.705
+              },
+              "a2_motor": {
+                "utilisation": 0.488,
+                "t_s": 1.632,
+                "torque_Nm": -4.1,
+                "speed_rad_s": -0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a3_motor": {
+                "utilisation": 0.273,
+                "t_s": 1.632,
+                "torque_Nm": 2.296,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a4": {
+                "utilisation": 0.005,
+                "t_s": 0.838,
+                "torque_Nm": -0.039,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a5": {
+                "utilisation": 0.317,
+                "t_s": 1.644,
+                "torque_Nm": 2.662,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a6": {
+                "utilisation": 0.001,
+                "t_s": 0.838,
+                "torque_Nm": -0.007,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "g1": {
+                "utilisation": 0.0,
+                "t_s": 1.626,
+                "torque_Nm": -0.003,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 242.4,
+              "a3_motor": 135.7
+            },
+            "cop_margin_mm": 42.1,
+            "forward": {
+              "tool_error_max_mm": 12.18,
+              "tool_error_final_mm": 6.77,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 21.251
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.64
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.35
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -165.0,
+              165.0
+            ]
+          },
+          "move_a2_1kg": {
+            "feasible": true,
+            "duration_s": 7.54,
+            "time_scale": 1.898,
+            "peak_utilisation": 0.791,
+            "limiting_motor": "a2_motor",
+            "motors": {
+              "a1": {
+                "utilisation": 0.005,
+                "t_s": 2.948,
+                "torque_Nm": -0.038,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a2_motor": {
+                "utilisation": 0.791,
+                "t_s": 2.672,
+                "torque_Nm": -3.711,
+                "speed_rad_s": -2.079,
+                "peak_speed_frac_no_load": 0.527
+              },
+              "a3_motor": {
+                "utilisation": 0.278,
+                "t_s": 1.504,
+                "torque_Nm": 2.335,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a4": {
+                "utilisation": 0.004,
+                "t_s": 1.5,
+                "torque_Nm": -0.032,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a5": {
+                "utilisation": 0.32,
+                "t_s": 1.468,
+                "torque_Nm": 2.689,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a6": {
+                "utilisation": 0.0,
+                "t_s": 2.248,
+                "torque_Nm": 0.0,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "g1": {
+                "utilisation": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 246.3,
+              "a3_motor": 138.0
+            },
+            "cop_margin_mm": 79.5,
+            "forward": {
+              "tool_error_max_mm": 6.89,
+              "tool_error_final_mm": 4.85,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 21.061
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.64
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.35
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -8.0,
+              135.0
+            ]
+          },
+          "move_a3_1kg": {
+            "feasible": true,
+            "duration_s": 5.27,
+            "time_scale": 1.338,
+            "peak_utilisation": 0.697,
+            "limiting_motor": "a3_motor",
+            "motors": {
+              "a1": {
+                "utilisation": 0.006,
+                "t_s": 2.04,
+                "torque_Nm": -0.052,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a2_motor": {
+                "utilisation": 0.498,
+                "t_s": 1.206,
+                "torque_Nm": -4.182,
+                "speed_rad_s": -0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a3_motor": {
+                "utilisation": 0.697,
+                "t_s": 2.062,
+                "torque_Nm": 1.882,
+                "speed_rad_s": 3.198,
+                "peak_speed_frac_no_load": 0.747
+              },
+              "a4": {
+                "utilisation": 0.004,
+                "t_s": 1.224,
+                "torque_Nm": -0.032,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a5": {
+                "utilisation": 0.323,
+                "t_s": 1.204,
+                "torque_Nm": 2.715,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a6": {
+                "utilisation": 0.0,
+                "t_s": 1.91,
+                "torque_Nm": 0.0,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "g1": {
+                "utilisation": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 247.2,
+              "a3_motor": 139.9
+            },
+            "cop_margin_mm": 78.5,
+            "forward": {
+              "tool_error_max_mm": 6.94,
+              "tool_error_final_mm": 3.18,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 20.959
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.61
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.35
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -15.0,
+              155.0
+            ]
+          },
+          "move_a4_1kg": {
+            "feasible": true,
+            "duration_s": 2.29,
+            "time_scale": 1.0,
+            "peak_utilisation": 0.489,
+            "limiting_motor": "a2_motor",
+            "motors": {
+              "a1": {
+                "utilisation": 0.007,
+                "t_s": 1.276,
+                "torque_Nm": 0.061,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a2_motor": {
+                "utilisation": 0.489,
+                "t_s": 1.528,
+                "torque_Nm": -4.107,
+                "speed_rad_s": -0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a3_motor": {
+                "utilisation": 0.274,
+                "t_s": 1.534,
+                "torque_Nm": 2.299,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a4": {
+                "utilisation": 0.048,
+                "t_s": 0.922,
+                "torque_Nm": 0.03,
+                "speed_rad_s": 4.36,
+                "peak_speed_frac_no_load": 1.0
+              },
+              "a5": {
+                "utilisation": 0.313,
+                "t_s": 1.146,
+                "torque_Nm": 2.63,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a6": {
+                "utilisation": 0.004,
+                "t_s": 1.524,
+                "torque_Nm": -0.036,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "g1": {
+                "utilisation": 0.001,
+                "t_s": 1.078,
+                "torque_Nm": -0.006,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 242.8,
+              "a3_motor": 135.9
+            },
+            "cop_margin_mm": 81.3,
+            "forward": {
+              "tool_error_max_mm": 6.79,
+              "tool_error_final_mm": 6.64,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 21.229
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.64
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.35
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -165.0,
+              165.0
+            ]
+          },
+          "move_a5_1kg": {
+            "feasible": true,
+            "duration_s": 1.67,
+            "time_scale": 1.689,
+            "peak_utilisation": 0.746,
+            "limiting_motor": "a5",
+            "motors": {
+              "a1": {
+                "utilisation": 0.017,
+                "t_s": 0.754,
+                "torque_Nm": -0.144,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a2_motor": {
+                "utilisation": 0.514,
+                "t_s": 0.512,
+                "torque_Nm": -4.32,
+                "speed_rad_s": -0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a3_motor": {
+                "utilisation": 0.291,
+                "t_s": 0.538,
+                "torque_Nm": 2.443,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a4": {
+                "utilisation": 0.004,
+                "t_s": 0.412,
+                "torque_Nm": -0.032,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a5": {
+                "utilisation": 0.746,
+                "t_s": 0.724,
+                "torque_Nm": 2.682,
+                "speed_rad_s": 2.695,
+                "peak_speed_frac_no_load": 0.592
+              },
+              "a6": {
+                "utilisation": 0.0,
+                "t_s": 0.808,
+                "torque_Nm": 0.0,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "g1": {
+                "utilisation": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 255.4,
+              "a3_motor": 144.4
+            },
+            "cop_margin_mm": 72.9,
+            "forward": {
+              "tool_error_max_mm": 7.15,
+              "tool_error_final_mm": 2.33,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 20.794
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.551
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.754
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.959
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.619
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -43.0,
+              99.0
+            ]
+          },
+          "move_a6_1kg": {
+            "feasible": true,
+            "duration_s": 2.43,
+            "time_scale": 1.06,
+            "peak_utilisation": 0.488,
+            "limiting_motor": "a2_motor",
+            "motors": {
+              "a1": {
+                "utilisation": 0.004,
+                "t_s": 0.954,
+                "torque_Nm": -0.034,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a2_motor": {
+                "utilisation": 0.488,
+                "t_s": 0.668,
+                "torque_Nm": -4.102,
+                "speed_rad_s": -0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a3_motor": {
+                "utilisation": 0.273,
+                "t_s": 0.668,
+                "torque_Nm": 2.296,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a4": {
+                "utilisation": 0.008,
+                "t_s": 1.612,
+                "torque_Nm": -0.067,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a5": {
+                "utilisation": 0.315,
+                "t_s": 0.668,
+                "torque_Nm": 2.642,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              },
+              "a6": {
+                "utilisation": 0.043,
+                "t_s": 1.034,
+                "torque_Nm": 0.035,
+                "speed_rad_s": 4.251,
+                "peak_speed_frac_no_load": 0.943
+              },
+              "g1": {
+                "utilisation": 0.001,
+                "t_s": 1.144,
+                "torque_Nm": -0.005,
+                "speed_rad_s": 0.0,
+                "peak_speed_frac_no_load": 0.0
+              }
+            },
+            "horn_peak_N": {
+              "a2_motor": 242.5,
+              "a3_motor": 135.7
+            },
+            "cop_margin_mm": 81.5,
+            "forward": {
+              "tool_error_max_mm": 6.78,
+              "tool_error_final_mm": 6.77,
+              "saturated_fraction": {
+                "a1": 0.0,
+                "a2_motor": 0.0,
+                "a3_motor": 0.0,
+                "a4": 0.0,
+                "a5": 0.0,
+                "a6": 0.0,
+                "g1": 0.0
+              },
+              "gains": {
+                "a1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 21.249
+                },
+                "a2_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 5.64
+                },
+                "a3_motor": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.848
+                },
+                "a4": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.35
+                },
+                "a5": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 3.615
+                },
+                "a6": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.285
+                },
+                "g1": {
+                  "kp_Nm_per_rad": 240.6,
+                  "kd_Nms_per_rad": 2.823
+                }
+              }
+            },
+            "range_deg": [
+              -165.0,
+              165.0
+            ]
+          }
+        },
+        "hold_1kg_load_pose": {
+          "tool_error_max_mm": 6.77,
+          "tool_error_final_mm": 6.77,
+          "saturated_fraction": {
+            "a1": 0.0,
+            "a2_motor": 0.0,
+            "a3_motor": 0.0,
+            "a4": 0.0,
+            "a5": 0.0,
+            "a6": 0.0,
+            "g1": 0.0
+          },
+          "gains": {
+            "a1": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 21.251
+            },
+            "a2_motor": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 5.64
+            },
+            "a3_motor": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 3.848
+            },
+            "a4": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 2.35
+            },
+            "a5": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 3.619
+            },
+            "a6": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 2.285
+            },
+            "g1": {
+              "kp_Nm_per_rad": 240.6,
+              "kd_Nms_per_rad": 2.823
+            }
+          }
+        },
+        "backlash_tool_play_mm": {
+          "per_joint": {
+            "a1": 4.37,
+            "a2": 3.16,
+            "a3": 2.41,
+            "a4": 0.0,
+            "a5": 1.19,
+            "a6": 0.0
+          },
+          "sum": 11.12,
+          "note": "20 arcmin at each horn, divided by the gear reduction, plus 0.2 mm at a printed gear's pitch circle; times the tool lever arm at the load pose"
+        },
+        "assumptions": {
+          "rotor_inertia_kgm2": 1e-07,
+          "reflected_at_horn_kgm2": 0.0050625,
+          "gears": "ideal (no friction, no backlash in the dynamics)",
+          "backlash": "20 arcmin at the horn, 0.2 mm at a printed gear's pitch circle; counted where the joint is slack (torque changes sign or within 0.05 x stall of zero)",
+          "servo_gains": "PD at the horn, full stall torque at 2.0 deg of error, critically damped",
+          "densities": "PET-G 1.27 g/cm3 x 0.6, catalog servo mass, steel 7.85 g/cm3",
+          "bottle": "full (520 g) from the grasp on, rigid, no slosh",
+          "fill": 0.6
+        }
+      }
+    },
+    {
+      "id": "pour_precision",
+      "stage": 2,
+      "scorer": "sim",
+      "status": "pass",
+      "detail": {
+        "checks": {
+          "pour_precision": true
+        },
+        "errors": [],
+        "warnings": [
+          "g1: pinion not parallel to jaw_a; mesh force not computed"
+        ],
+        "pour_precision": {
+          "pass": true,
+          "limit_mm": 28.0,
+          "slack_joints": [
+            "a1",
+            "a3",
+            "a6",
+            "jaw_a"
+          ],
+          "samples": 696,
+          "worst": {
+            "budget_mm": 7.72,
+            "planned_offset_mm": 1.05,
+            "tracking_mm": 2.2,
+            "backlash_mm": 4.46,
+            "mouth_z_mm": 174.89
+          },
+          "lowest_mouth_z_with_error_mm": 167.7,
+          "rim_z_mm": 110.0,
+          "play_deg": {
+            "a1": 0.333,
+            "a2": 0.242,
+            "a3": 0.291,
+            "a4": 0.333,
+            "a5": 0.333,
+            "a6": 0.333,
+            "jaw_a": 0.105
+          }
+        }
+      }
+    },
+    {
+      "id": "deflection",
+      "stage": 2,
+      "scorer": "todo",
+      "status": "not_scored",
+      "why": "first-order stiffness of forearm and elbow"
+    },
+    {
+      "id": "design_intent",
+      "stage": 3,
+      "scorer": "referee",
+      "status": "not_scored",
+      "why": "renders, BOM, annotations, NOTES.md"
+    },
+    {
+      "id": "dead_cuts_in_source",
+      "stage": 1,
+      "scorer": "unused_bindings",
+      "status": "info",
+      "detail": {
+        "src/kin.py": {
+          "ik.v": 159
+        },
+        "src/params.py": {
+          "TOOTH_INTERF": 31,
+          "XP2": 34,
+          "ZP2": 35,
+          "XP3": 37,
+          "ZP3": 38,
+          "FLOOR_Z1": 46,
+          "UA_HALF": 49,
+          "CHEEK_IN": 50,
+          "CHEEK_OUT": 50,
+          "FA_PLATE": 51,
+          "EL_GEAR": 52,
+          "PIN_LEN": 53,
+          "PIN3_Y": 54,
+          "PIN2_Y": 55,
+          "SH_GEAR_Y": 56,
+          "LIM": 59,
+          "RATIO_A2": 68,
+          "RATIO_A3": 69,
+          "RATIO_JAW": 70,
+          "JAW_S0": 71,
+          "RHO_PRINT": 74,
+          "RHO_STEEL": 75,
+          "SERVO_MASS": 76,
+          "STALL": 77,
+          "NOLOAD_RPM": 78
+        },
+        "src/plan.py": {
+          "CUP_R_IN": 38,
+          "RIM_Z": 39,
+          "run.o6": 373,
+          "run.a6": 373,
+          "elbow_angle.a2": 417,
+          "main.P": 449
+        },
+        "src/design.py": {
+          "BALLAST_L": 516,
+          "BALLAST_W": 517
+        }
+      }
+    }
+  ],
+  "summary": {
+    "gates_passed": 7,
+    "gates_total": 7,
+    "checks_passed": 13,
+    "checks_scored": 13,
+    "not_scored": [
+      "kuka_dof",
+      "interference_assembled_pose",
+      "servo_mounting_pattern",
+      "mass_per_part",
+      "deflection",
+      "design_intent"
+    ]
+  },
+  "verdict": "pass"
+}

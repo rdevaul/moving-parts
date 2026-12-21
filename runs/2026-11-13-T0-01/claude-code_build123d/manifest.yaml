@@ -1,0 +1,36 @@
+run_id: 2026-11-13-T0-01
+kind: cell             # first cell run under the real headless harness (one rep)
+cohort: v1-draft
+tier: T0
+cell:
+  model: Class F frontier model passed to the harness with --model (exact id in the run transcript, kept out of git)
+  model_class: F
+  harness: claude-code
+  harness_version: 2.1.323 (Claude Code)
+  harness_invocation: claude -p PROMPT --model MODEL --settings harness-settings.json --setting-sources "" --max-turns 200 --output-format stream-json --verbose
+  isolation: >-
+    Claude Code sandbox (bubblewrap): Bash has no network (allowedDomains empty,
+    unsandboxed commands not allowed); WebFetch/WebSearch denied; writes confined to
+    the workspace; reads of /home/user (the repo checkout) denied for both Read and Bash.
+    Bash, Read, Edit, Write, Glob, Grep pre-allowed. No CLAUDE.md, no extra directories,
+    no user/project settings (--setting-sources ""). Verified with probe runs before the cell.
+  toolset: build123d
+  toolset_version: 0.13.0 (cadquery-ocp-novtk 8.0.1.1.0; toolsets/pins.json)
+  toolset_docs: build123d git tag v0.13.0 docs/ in toolset-docs/build123d/
+  renderer: toolsets/render/cadbakeoff-render (copied to /opt/cadbakeoff/render, outside the repo)
+prompt: tasks/assemble.py T0 build123d at b601b03 (the prompt alone; no wrapper text)
+prompt_sha256: 73b3df8ee1c944c25b9d10629d24c8fa4ab3648051af42f0e5e5e81a0cdac44f
+reps: 1
+started_utc: 2026-11-13T04:41:30Z
+finished_utc: 2026-11-13T04:42:54Z
+agent:
+  wall_clock_s: 74.0
+  api_s: 53.8
+  turns: 8
+  tool_calls: {Bash: 5, Read: 1, Write: 1}
+  permission_denials: 0
+  output_tokens: 4994
+  cost_usd: 0.294
+scoring:
+  scorer: scorers/score_cell.py with tasks/checks/T0.json
+  verdict: pass

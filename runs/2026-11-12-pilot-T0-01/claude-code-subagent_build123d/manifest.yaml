@@ -1,0 +1,29 @@
+run_id: 2026-11-12-pilot-T0-01
+kind: pilot            # NOT a scored cell: finds gaps in the brief, contract and scorers
+cohort: v1-draft
+tier: T0
+cell:
+  model: inherited from the orchestrating Claude Code session (recorded in the session, not here)
+  model_class: F
+  harness: claude-code-subagent   # Agent tool subagent: fresh context, Claude Code tool loop;
+                                  # not the headless `claude -p` harness the matrix will use
+  harness_wrapper: workspace path; no human; stay inside the workspace; no network (by instruction)
+  toolset: build123d
+  toolset_version: 0.13.0
+  toolset_docs: build123d git tag v0.13.0 (38effd3), docs/ copied to toolset-docs/build123d/
+  renderer: toolsets/render/cadbakeoff-render (tasks-v1 7b8341d)
+  cots: cots/ at tasks-v1 7b8341d
+prompt: tasks/assemble.py T0 build123d at tasks-v1 7b8341d
+prompt_sha256: f99a2d606f26520c53a06603005ae6a7a4d0dac3c448695d061f821f3c17668d
+reps: 1
+started_utc: 2026-11-12T05:19:03Z
+agent:
+  wall_clock_s: 76
+  tool_calls: 7
+  tokens: 72559
+scoring:
+  scorer: scorers/score_cell.py with tasks/checks/T0.json
+  verdict_as_run: fail         # protocol defect, see FINDINGS.md
+  verdict_after_contract_fix: pass
+# Commit hashes rewritten 2026-11-12, when ROBOTIS's CAD files were removed from
+# history (trees unchanged otherwise). Originals: 2c6679b->7b8341d, c6f2800->f9e2bf2, 8d12f21->cdff7fc.

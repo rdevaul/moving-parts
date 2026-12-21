@@ -1,0 +1,39 @@
+{
+  "schema": "cadbakeoff-cohorts/1",
+  "about": "The cohorts the public dashboard shows, oldest first. A cohort is three or more reps of each harness at one set of pins; pilots and one-off runs are not listed. Each run directory holds the cohort's cell records (runs/README.md). model names the model every cell of the cohort ran (its family and version; the exact deployment id stays out of git).",
+  "cohorts": [
+    {
+      "id": "v2",
+      "run": "2026-12-11-T4-v2",
+      "label": "Cohort v2",
+      "tier": "T4",
+      "toolset": "yapcad",
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "machine": "dedicated Linux runner",
+      "notes": "xshell could not view images in this cohort (vision was off in its cell config until 2026-12-15); Claude Code's agents read their renders. Measured after the cohort with cohort v4's overlap check (not re-scored): one of six final designs has solids modelled into each other (Claude Code r1's gripper frame into both jaws)."
+    },
+    {
+      "id": "v3-build123d",
+      "run": "2026-12-16-T4-v3-build123d",
+      "label": "Cohort v3, build123d",
+      "tier": "T4",
+      "toolset": "build123d",
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-15",
+      "machine": "dedicated Linux runner",
+      "notes": "First cohort on build123d (0.14.0). Both harnesses' agents could view their renders. Measured after the cohort with cohort v4's overlap check (not re-scored): two of six final designs, both xshell's, have solids modelled into each other (screws across a joint, a link into a spindle, a pinion into a jaw by 0.1 mm)."
+    },
+    {
+      "id": "v3-yapcad",
+      "run": "2026-12-16-T4-v3-yapcad",
+      "label": "Cohort v3, yapCAD",
+      "tier": "T4",
+      "toolset": "yapcad",
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-15",
+      "machine": "dedicated Linux runner",
+      "notes": "Claude Code r3's first attempt was void: the host ran out of memory with three of the agent's builds running. It was rerun alone under a 12 GB memory cap that the prompt did not state. xshell r2 is its third attempt: the first two were voided as harness failures that the runner's network caused or made worse, and the third, also under the 12 GB cap, was set as the record before it ran. Measured after the cohort with cohort v4's overlap check (not re-scored): five of six final designs have solids modelled into each other, most often gear teeth cut 0.6 to 1.35 mm into each other (every xshell design), and Claude Code r1's shoulder gear 2.4 mm into the turret."
+    }
+  ]
+}

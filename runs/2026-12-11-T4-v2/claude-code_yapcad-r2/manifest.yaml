@@ -1,0 +1,57 @@
+run_id: 2026-12-11-T4-v2
+kind: cohort         # cohort v2: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v2
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes to half an hour
+cell_name: claude-code_yapcad-r2
+rep: 2
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: claude-code
+  harness_version: Claude Code 2.1.332 (harnesses/pins.json), DISABLE_AUTOUPDATER=1
+  harness_invocation: >-
+    harnesses/claude-code/run_cell.sh CELL, i.e. claude -p PROMPT --model opus --settings
+    harness-settings.json --setting-sources '' --add-dir NUMBA_CACHE_DIR --strict-mcp-config
+    --max-turns 500 --max-budget-usd 250 --output-format stream-json --verbose, under timeout 5 h.
+    Direct API endpoint with an API key (KEY_ENV)
+  isolation: >-
+    Bash in Claude Code's bubblewrap sandbox with no network (allowedDomains empty) and no unsandboxed escape; writes confined to the workspace and the numba cache; reads of ~/Projects, the Claude config dirs, other cells and the cell's own records denied; WebFetch, WebSearch and the cross-session tools denied; a fresh CLAUDE_CONFIG_DIR and --setting-sources ''. API key via KEY_ENV, scrubbed from the agent's commands. The sandbox leaves empty placeholder files in the workspace (harnesses/README.md); they are left out of source/. Probed before the cell.
+  toolset: yapcad
+  toolset_version: fdcfe6a185cec669b2babbbf959dc53ea5fe3cf8 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at b6748e5 (the cohort's prompt for every cell)
+prompt_sha256: 627c88a24b635850b35d3d6d0358e30a14eb3b59b6d65ea92e179a44dc252a44
+reps: 3              # per harness; this is rep 2
+started_utc: 2026-12-12T03:47:33Z
+finished_utc: 2026-12-12T05:16:18Z
+exit: 0 (success; 1 h 28 min of the 5 h limit)
+agent:
+  wall_clock_s: 5325
+  turns: 88
+  tool_calls: 87    # Bash 58, Read 20, Write 9
+  compactions: 0
+  tokens: {input: 148, output: 230883, cache_read: 16530462, cache_write_5m: 1915913}
+  cost_usd: 17.5   # Claude Code's own figure at list prices: output 4.62, cache writes 9.58, cache reads 3.31
+scoring:
+  score_cell: >-
+    FAIL at b6748e5: gates 7/7, checks 9/11 scored (scoring/score_cell.json). Failing: printed_parts_flat_on_bed, range_of_motion. One build 210 s; two rebuilds and the shipped out/ byte-identical over 191 files.
+handicaps: []
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-12T05:27:56Z
+    invocation: harnesses/claude-code/run_cell.sh CELL --repair 1 (run_cohort.sh); limits 1 h, 150 turns, $60
+    wall_clock_s: 821
+    turns: 8
+    tool_calls: 7    # Bash 7
+    tokens: {input: 16, output: 8038, cache_read: 2440683, cache_write_5m: 824091}
+    cost_usd: 4.77   # Claude Code's session total 22.27 less the first pass's 17.5
+    score_cell: >-
+      PASS: gates 7/7, checks 11/11 scored (repair-1/score_cell.json). Failing: none.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes: []

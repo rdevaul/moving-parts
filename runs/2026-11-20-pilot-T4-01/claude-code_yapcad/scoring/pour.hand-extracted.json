@@ -1,0 +1,209 @@
+{
+ "schema": "cadbakeoff-pour/1",
+ "source": "hand-extracted from the agent's analysis (an.json in its TMPDIR, 19:29 local); not an agent deliverable",
+ "scene": {
+  "bottle": {
+   "prop": "water_bottle_500ml",
+   "at": [
+    620.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cup": {
+   "prop": "cup",
+   "at": [
+    600.0,
+    -190.0,
+    0.0
+   ]
+  }
+ },
+ "carry": {
+  "object": "bottle",
+  "link": "gripper",
+  "grasp": "grasp"
+ },
+ "waypoints": [
+  {
+   "name": "pregrasp",
+   "note": "pre-grasp: 55 mm behind the bottle, jaws open",
+   "joints": {
+    "a1": -0.0,
+    "a2": 21.71,
+    "a3": -95.13,
+    "a4": -0.0,
+    "a5": 73.42,
+    "a6": 0.0,
+    "g1": 35.0
+   },
+   "tool_point": [
+    555.2,
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "name": "grasp",
+   "note": "grasp: slide in, close the jaws on the bottle body",
+   "joints": {
+    "a1": -0.0,
+    "a2": 18.03,
+    "a3": -80.85,
+    "a4": -0.0,
+    "a5": 62.81,
+    "a6": 0.0,
+    "g1": 18.76
+   },
+   "tool_point": [
+    610.2,
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "name": "lift",
+   "note": "lift the bottle 150 mm",
+   "joints": {
+    "a1": -0.0,
+    "a2": 40.35,
+    "a3": -88.08,
+    "a4": -0.0,
+    "a5": 47.73,
+    "a6": 0.0,
+    "g1": 18.76
+   },
+   "tool_point": [
+    610.2,
+    0.0,
+    250.0
+   ]
+  },
+  {
+   "name": "carry",
+   "note": "carry upright to beside the cup, base above the rim",
+   "joints": {
+    "a1": -13.7,
+    "a2": 32.0,
+    "a3": -88.9,
+    "a4": -16.23,
+    "a5": 57.96,
+    "a6": 8.78,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -100.5,
+    185.0
+   ]
+  },
+  {
+   "name": "tilt71",
+   "note": "tilt to 71 deg (pour onset 81) and bring the mouth to the pour point",
+   "joints": {
+    "a1": -7.97,
+    "a2": 25.08,
+    "a3": -88.25,
+    "a4": -8.92,
+    "a5": 63.44,
+    "a6": 75.01,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -57.7,
+    135.8
+   ]
+  },
+  {
+   "name": "pour90",
+   "note": "pour: roll about the mouth to 90 deg",
+   "joints": {
+    "a1": -7.19,
+    "a2": 30.53,
+    "a3": -90.57,
+    "a4": -8.28,
+    "a5": 60.3,
+    "a6": 94.13,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -52.0,
+    170.0
+   ]
+  },
+  {
+   "name": "pour110",
+   "note": "pour: roll about the mouth to 110 deg",
+   "joints": {
+    "a1": -8.05,
+    "a2": 35.91,
+    "a3": -91.77,
+    "a4": -9.7,
+    "a5": 56.25,
+    "a6": 115.43,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -58.3,
+    205.9
+   ]
+  },
+  {
+   "name": "pour125",
+   "note": "pour: roll about the mouth to 125 deg",
+   "joints": {
+    "a1": -9.77,
+    "a2": 39.23,
+    "a3": -91.75,
+    "a4": -12.25,
+    "a5": 53.15,
+    "a6": 132.42,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -71.0,
+    230.2
+   ]
+  },
+  {
+   "name": "back71",
+   "note": "stop: roll back to 71 deg about the mouth",
+   "joints": {
+    "a1": -7.97,
+    "a2": 25.08,
+    "a3": -88.25,
+    "a4": -8.92,
+    "a5": 63.44,
+    "a6": 75.01,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -57.7,
+    135.8
+   ]
+  },
+  {
+   "name": "withdraw",
+   "note": "withdraw upright beside the cup",
+   "joints": {
+    "a1": -13.7,
+    "a2": 32.0,
+    "a3": -88.9,
+    "a4": -16.23,
+    "a5": 57.96,
+    "a6": 8.78,
+    "g1": 18.76
+   },
+   "tool_point": [
+    590.2,
+    -100.5,
+    185.0
+   ]
+  }
+ ]
+}

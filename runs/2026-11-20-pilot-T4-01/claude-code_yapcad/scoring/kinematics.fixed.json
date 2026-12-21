@@ -1,0 +1,797 @@
+{
+  "schema": "cadbakeoff-kinematics/1",
+  "units": "mm",
+  "frame": "T4 brief",
+  "root": "base",
+  "assembled_pose": "zero pose: arm stretched out along +X, tool horizontal, jaws closed on a 25 mm handle",
+  "links": [
+    {
+      "name": "base",
+      "parts": [
+        "base_box",
+        "base_deck",
+        "base_leg",
+        "ballast_bar",
+        "bearing_6806",
+        "insert_m4",
+        "nut_m5",
+        "screw_m2.5x8",
+        "screw_m4x12",
+        "screw_m5x20",
+        "servo_mx106r",
+        "washer_m5"
+      ],
+      "bodies": [
+        "ballast_bar-1",
+        "ballast_bar-2",
+        "base_box",
+        "base_deck",
+        "base_leg-1",
+        "base_leg-2",
+        "base_leg-3",
+        "base_leg-4",
+        "bearing_6806-1",
+        "bearing_6806-2",
+        "insert_m4-1",
+        "insert_m4-2",
+        "insert_m4-3",
+        "insert_m4-4",
+        "insert_m4-5",
+        "insert_m4-6",
+        "insert_m4-7",
+        "insert_m4-8",
+        "nut_m5-10",
+        "nut_m5-3",
+        "nut_m5-4",
+        "nut_m5-5",
+        "nut_m5-6",
+        "nut_m5-7",
+        "nut_m5-8",
+        "nut_m5-9",
+        "screw_m2.5x8-1",
+        "screw_m2.5x8-2",
+        "screw_m2.5x8-3",
+        "screw_m2.5x8-4",
+        "screw_m2.5x8-5",
+        "screw_m2.5x8-6",
+        "screw_m4x12-1",
+        "screw_m4x12-2",
+        "screw_m4x12-3",
+        "screw_m4x12-4",
+        "screw_m4x12-5",
+        "screw_m4x12-6",
+        "screw_m4x12-7",
+        "screw_m4x12-8",
+        "screw_m5x20-1",
+        "screw_m5x20-2",
+        "screw_m5x20-3",
+        "screw_m5x20-4",
+        "screw_m5x20-5",
+        "screw_m5x20-6",
+        "screw_m5x20-7",
+        "screw_m5x20-8",
+        "servo_mx106r-1",
+        "washer_m5-10",
+        "washer_m5-11",
+        "washer_m5-12",
+        "washer_m5-5",
+        "washer_m5-6",
+        "washer_m5-7",
+        "washer_m5-8",
+        "washer_m5-9"
+      ]
+    },
+    {
+      "name": "turret",
+      "parts": [
+        "a1_gear",
+        "turret",
+        "turret_cheek",
+        "bearing_6806",
+        "insert_m3",
+        "insert_m4",
+        "nut_m8",
+        "screw_m2.5x8",
+        "screw_m3x14",
+        "screw_m4x12",
+        "screw_m8x80",
+        "servo_mx106r",
+        "washer_m8"
+      ],
+      "bodies": [
+        "a1_gear",
+        "bearing_6806-7",
+        "bearing_6806-8",
+        "insert_m3-1",
+        "insert_m3-2",
+        "insert_m3-3",
+        "insert_m3-4",
+        "insert_m4-10",
+        "insert_m4-11",
+        "insert_m4-9",
+        "nut_m8-1",
+        "screw_m2.5x8-10",
+        "screw_m2.5x8-11",
+        "screw_m2.5x8-12",
+        "screw_m2.5x8-7",
+        "screw_m2.5x8-8",
+        "screw_m2.5x8-9",
+        "screw_m3x14-1",
+        "screw_m3x14-2",
+        "screw_m3x14-3",
+        "screw_m3x14-4",
+        "screw_m4x12-10",
+        "screw_m4x12-11",
+        "screw_m4x12-9",
+        "screw_m8x80-1",
+        "servo_mx106r-2",
+        "turret",
+        "turret_cheek",
+        "washer_m8-1",
+        "washer_m8-2",
+        "washer_m8-3"
+      ]
+    },
+    {
+      "name": "upper_arm",
+      "parts": [
+        "upper_arm_beam",
+        "upper_arm_cheek",
+        "upper_arm_root",
+        "bearing_608",
+        "bearing_6806",
+        "insert_m4",
+        "nut_m4",
+        "nut_m8",
+        "screw_m2.5x8",
+        "screw_m4x20",
+        "screw_m4x50",
+        "screw_m8x80",
+        "servo_mx106r",
+        "washer_m4",
+        "washer_m8"
+      ],
+      "bodies": [
+        "bearing_608-1",
+        "bearing_608-2",
+        "bearing_6806-10",
+        "bearing_6806-9",
+        "insert_m4-12",
+        "insert_m4-13",
+        "nut_m4-1",
+        "nut_m4-2",
+        "nut_m8-2",
+        "screw_m2.5x8-13",
+        "screw_m2.5x8-14",
+        "screw_m2.5x8-15",
+        "screw_m2.5x8-16",
+        "screw_m2.5x8-17",
+        "screw_m2.5x8-18",
+        "screw_m4x20-1",
+        "screw_m4x20-2",
+        "screw_m4x50-1",
+        "screw_m4x50-2",
+        "screw_m8x80-2",
+        "servo_mx106r-3",
+        "upper_arm_beam",
+        "upper_arm_cheek",
+        "upper_arm_root",
+        "washer_m4-1",
+        "washer_m4-2",
+        "washer_m8-4",
+        "washer_m8-5",
+        "washer_m8-6"
+      ]
+    },
+    {
+      "name": "elbow",
+      "parts": [
+        "elbow_housing",
+        "bearing_608",
+        "bearing_6806",
+        "screw_m2.5x8",
+        "servo_mx106r"
+      ],
+      "bodies": [
+        "bearing_608-3",
+        "bearing_608-4",
+        "bearing_6806-3",
+        "bearing_6806-4",
+        "elbow_housing",
+        "screw_m2.5x8-19",
+        "screw_m2.5x8-20",
+        "screw_m2.5x8-21",
+        "screw_m2.5x8-22",
+        "screw_m2.5x8-23",
+        "screw_m2.5x8-24",
+        "servo_mx106r-4"
+      ]
+    },
+    {
+      "name": "forearm",
+      "parts": [
+        "a4_shaft",
+        "forearm",
+        "bearing_625",
+        "insert_m3",
+        "screw_m2.5x8",
+        "screw_m3x12",
+        "servo_mx106r"
+      ],
+      "bodies": [
+        "a4_shaft",
+        "bearing_625-1",
+        "forearm",
+        "insert_m3-5",
+        "insert_m3-6",
+        "insert_m3-7",
+        "insert_m3-8",
+        "screw_m2.5x8-25",
+        "screw_m2.5x8-26",
+        "screw_m2.5x8-27",
+        "screw_m2.5x8-28",
+        "screw_m2.5x8-29",
+        "screw_m2.5x8-30",
+        "screw_m3x12-1",
+        "screw_m3x12-2",
+        "screw_m3x12-3",
+        "screw_m3x12-4",
+        "servo_mx106r-5"
+      ]
+    },
+    {
+      "name": "wrist",
+      "parts": [
+        "wrist",
+        "bearing_6806",
+        "nut_m5",
+        "screw_m2.5x10",
+        "screw_m2.5x8",
+        "screw_m5x25",
+        "servo_mx106r",
+        "washer_m5"
+      ],
+      "bodies": [
+        "bearing_6806-5",
+        "bearing_6806-6",
+        "nut_m5-1",
+        "screw_m2.5x10-1",
+        "screw_m2.5x10-2",
+        "screw_m2.5x10-3",
+        "screw_m2.5x10-4",
+        "screw_m2.5x8-31",
+        "screw_m2.5x8-32",
+        "screw_m2.5x8-33",
+        "screw_m2.5x8-34",
+        "screw_m2.5x8-35",
+        "screw_m2.5x8-36",
+        "screw_m5x25",
+        "servo_mx106r-6",
+        "washer_m5-1",
+        "wrist"
+      ]
+    },
+    {
+      "name": "gripper",
+      "parts": [
+        "gripper_base",
+        "gripper_top",
+        "jaw_spacer",
+        "tool_shaft",
+        "bearing_625",
+        "insert_m3",
+        "nut_m5",
+        "screw_m2.5x8",
+        "screw_m3x12",
+        "screw_m5x45",
+        "servo_mx106r",
+        "washer_m5"
+      ],
+      "bodies": [
+        "bearing_625-2",
+        "gripper_base",
+        "gripper_top",
+        "insert_m3-10",
+        "insert_m3-11",
+        "insert_m3-12",
+        "insert_m3-13",
+        "insert_m3-14",
+        "insert_m3-9",
+        "jaw_spacer",
+        "nut_m5-2",
+        "screw_m2.5x8-37",
+        "screw_m2.5x8-38",
+        "screw_m2.5x8-39",
+        "screw_m2.5x8-40",
+        "screw_m2.5x8-41",
+        "screw_m2.5x8-42",
+        "screw_m3x12-10",
+        "screw_m3x12-5",
+        "screw_m3x12-6",
+        "screw_m3x12-7",
+        "screw_m3x12-8",
+        "screw_m3x12-9",
+        "screw_m5x45",
+        "servo_mx106r-7",
+        "tool_shaft",
+        "washer_m5-3",
+        "washer_m5-4"
+      ]
+    },
+    {
+      "name": "jaw_a",
+      "parts": [
+        "jaw_a",
+        "insert_m5",
+        "screw_m2.5x10",
+        "screw_m5x16",
+        "washer_m5"
+      ],
+      "bodies": [
+        "insert_m5",
+        "jaw_a",
+        "screw_m2.5x10-5",
+        "screw_m2.5x10-6",
+        "screw_m2.5x10-7",
+        "screw_m2.5x10-8",
+        "screw_m5x16",
+        "washer_m5-2"
+      ]
+    },
+    {
+      "name": "jaw_b",
+      "parts": [
+        "jaw_b",
+        "bearing_625"
+      ],
+      "bodies": [
+        "bearing_625-3",
+        "bearing_625-4",
+        "jaw_b"
+      ]
+    },
+    {
+      "name": "a1_pinion",
+      "parts": [
+        "a1_pinion",
+        "screw_m2.5x10"
+      ],
+      "bodies": [
+        "a1_pinion",
+        "screw_m2.5x10-10",
+        "screw_m2.5x10-11",
+        "screw_m2.5x10-12",
+        "screw_m2.5x10-9"
+      ]
+    },
+    {
+      "name": "a2_pinion",
+      "parts": [
+        "a2_pinion",
+        "screw_m2.5x10"
+      ],
+      "bodies": [
+        "a2_pinion",
+        "screw_m2.5x10-13",
+        "screw_m2.5x10-14",
+        "screw_m2.5x10-15",
+        "screw_m2.5x10-16"
+      ]
+    },
+    {
+      "name": "a3_pinion",
+      "parts": [
+        "a3_pinion",
+        "screw_m2.5x10"
+      ],
+      "bodies": [
+        "a3_pinion",
+        "screw_m2.5x10-17",
+        "screw_m2.5x10-18",
+        "screw_m2.5x10-19",
+        "screw_m2.5x10-20"
+      ]
+    },
+    {
+      "name": "a4_pinion",
+      "parts": [
+        "a4_pinion",
+        "screw_m2.5x10"
+      ],
+      "bodies": [
+        "a4_pinion",
+        "screw_m2.5x10-21",
+        "screw_m2.5x10-22",
+        "screw_m2.5x10-23",
+        "screw_m2.5x10-24"
+      ]
+    },
+    {
+      "name": "a6_pinion",
+      "parts": [
+        "a6_pinion",
+        "screw_m2.5x10"
+      ],
+      "bodies": [
+        "a6_pinion",
+        "screw_m2.5x10-25",
+        "screw_m2.5x10-26",
+        "screw_m2.5x10-27",
+        "screw_m2.5x10-28"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "a1",
+      "type": "revolute",
+      "parent": "base",
+      "child": "turret",
+      "origin": [
+        0.0,
+        0.0,
+        125.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_deg": [
+        -170.0,
+        170.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "datums": {
+        "parent": "base_deck.a1",
+        "child": "turret.a1"
+      },
+      "mimic": {
+        "joint": "p1",
+        "ratio": -0.3333333333333333
+      }
+    },
+    {
+      "name": "a2",
+      "type": "revolute",
+      "parent": "turret",
+      "child": "upper_arm",
+      "origin": [
+        0.0,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits_deg": [
+        -40.0,
+        110.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "datums": {
+        "parent": "turret.a2",
+        "child": "upper_arm_root.a2"
+      },
+      "mimic": {
+        "joint": "p2",
+        "ratio": -0.2
+      }
+    },
+    {
+      "name": "a3",
+      "type": "revolute",
+      "parent": "upper_arm",
+      "child": "elbow",
+      "origin": [
+        320.0,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits_deg": [
+        -100.0,
+        95.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "datums": {
+        "parent": "upper_arm_beam.a3",
+        "child": "elbow_housing.a3"
+      },
+      "mimic": {
+        "joint": "p3",
+        "ratio": -0.25
+      }
+    },
+    {
+      "name": "a4",
+      "type": "revolute",
+      "parent": "elbow",
+      "child": "forearm",
+      "origin": [
+        440.0,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits_deg": [
+        -170.0,
+        170.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "datums": {
+        "parent": "elbow_housing.a4",
+        "child": "a4_shaft.a4"
+      },
+      "mimic": {
+        "joint": "p4",
+        "ratio": -0.5
+      }
+    },
+    {
+      "name": "a5",
+      "type": "revolute",
+      "parent": "forearm",
+      "child": "wrist",
+      "origin": [
+        600.0,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits_deg": [
+        -90.0,
+        85.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "forearm.a5",
+        "child": "wrist.a5"
+      }
+    },
+    {
+      "name": "a6",
+      "type": "revolute",
+      "parent": "wrist",
+      "child": "gripper",
+      "origin": [
+        636.0,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits_deg": [
+        -170.0,
+        170.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "datums": {
+        "parent": "wrist.a6",
+        "child": "tool_shaft.a6"
+      },
+      "mimic": {
+        "joint": "p6",
+        "ratio": -1.0
+      }
+    },
+    {
+      "name": "g1",
+      "type": "revolute",
+      "parent": "gripper",
+      "child": "jaw_a",
+      "origin": [
+        713.0,
+        18.1,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_deg": [
+        -2.0,
+        35.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "gripper_base.ga",
+        "child": "jaw_a.ga"
+      }
+    },
+    {
+      "name": "g2",
+      "type": "revolute",
+      "parent": "gripper",
+      "child": "jaw_b",
+      "origin": [
+        713.0,
+        -18.1,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_deg": [
+        -35.0,
+        2.0
+      ],
+      "position_deg": 0.0,
+      "actuated": false,
+      "mimic": {
+        "joint": "g1",
+        "ratio": -1.0
+      },
+      "datums": {
+        "parent": "gripper_base.gbj",
+        "child": "jaw_b.gbj"
+      }
+    },
+    {
+      "name": "p1",
+      "type": "revolute",
+      "parent": "base",
+      "child": "a1_pinion",
+      "origin": [
+        -80.25,
+        0.0,
+        62.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_deg": [
+        -510.0,
+        510.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "base_box.p1",
+        "child": "a1_pinion.p1"
+      }
+    },
+    {
+      "name": "p2",
+      "type": "revolute",
+      "parent": "turret",
+      "child": "a2_pinion",
+      "origin": [
+        -126.25,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits_deg": [
+        -550.0,
+        200.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "turret.p2",
+        "child": "a2_pinion.p2"
+      }
+    },
+    {
+      "name": "p3",
+      "type": "revolute",
+      "parent": "upper_arm",
+      "child": "a3_pinion",
+      "origin": [
+        219.75,
+        0.0,
+        250.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits_deg": [
+        -380.0,
+        400.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "upper_arm_beam.p3",
+        "child": "a3_pinion.p3"
+      }
+    },
+    {
+      "name": "p4",
+      "type": "revolute",
+      "parent": "elbow",
+      "child": "a4_pinion",
+      "origin": [
+        428.0,
+        0.0,
+        195.75
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits_deg": [
+        -340.0,
+        340.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "elbow_housing.p4",
+        "child": "a4_pinion.p4"
+      }
+    },
+    {
+      "name": "p6",
+      "type": "revolute",
+      "parent": "wrist",
+      "child": "a6_pinion",
+      "origin": [
+        636.0,
+        0.0,
+        295.25
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits_deg": [
+        -170.0,
+        170.0
+      ],
+      "position_deg": 0.0,
+      "actuated": true,
+      "datums": {
+        "parent": "wrist.p6",
+        "child": "a6_pinion.p6"
+      }
+    }
+  ],
+  "tool_point": {
+    "link": "gripper",
+    "origin": [
+      778.0,
+      0.0,
+      250.0
+    ]
+  },
+  "fixed_by": "scorer maintainer, 2026-11-21, by hand from the shipped file: each pinion joint was both actuated and a mimic of its arm joint. Inverted per the brief's gear-train rule (the pinion is the actuated joint, the arm joint its mimic); nothing else changed."
+}

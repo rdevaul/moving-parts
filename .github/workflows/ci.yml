@@ -1,0 +1,54 @@
+name: ci
+
+# The public repo's checks, on every push and PR: lint, the scorer and renderer
+# self-tests, prompt assembly, COTS stand-ins, pins agree. (The private working
+# repo also rebuilds and re-scores every run record from the agents' source; the
+# source is held out of this repo, so that regression runs there.)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install numpy, ruff, python-fcl (kinematic replay), manifold3d (assembled-pose overlaps), mujoco (arm simulation), and yapCAD at the pin (the scorers parse DSL with yapCAD's parser)
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy ruff pyyaml python-fcl mujoco==4.0.1 manifold3d==4.0.0 "$(python toolsets/pins.py pip yapcad)"
+      - name: Lint (pyflakes-level; agent-written code under runs/ excluded)
+        run: ruff check --select F,E9 --exclude runs .
+      - name: Pins agree with the preambles
+        run: python toolsets/pins.py check
+      - name: Scorer self-test
+        run: python scorers/selftest.py
+      - name: Publishing self-test (the export's leak checks, the dashboard build)
+        run: python publish/selftest.py
+      - name: Renderer self-test
+        run: python toolsets/render/selftest.py
+      - name: Prompts assemble, no TODO in prompt text
+        run: |
+          python tasks/assemble.py --check
+          python tasks/assemble.py --all --sha256
+      - name: Checks files and catalog are valid JSON
+        run: for f in tasks/checks/*.json cots/catalog.json; do python -m json.tool "$f" > /dev/null || exit 1; done
+      - name: COTS stand-ins match the catalog
+        run: python cots/make_standins.py --check

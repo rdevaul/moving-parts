@@ -1,0 +1,75 @@
+run_id: 2026-12-16-T4-v3-yapcad
+kind: cohort         # cohort v3, yapCAD: 3 reps of each harness, one cell at a time, harness order alternating by rep
+cohort: v3
+tier: T4
+regression: skip     # T4 records are re-scored by hand (scorers/README.md); a build takes minutes
+cell_name: xshell_yapcad-r2
+rep: 2
+cell:
+  model: Class F frontier model, the same model for every cell of the cohort (exact id in the run transcripts, kept out of git)
+  model_class: F
+  effort: medium       # xshell EFFORT=medium; Claude Code sends medium when no effort is set
+  thinking: adaptive, summarized
+  harness: xshell
+  harness_version: xshell-cli 0.2.0 at 4fd9a6e (rdevaul/xshell main; harnesses/pins.json), clean; vision on (view_image in the toolset)
+  harness_invocation: >-
+    harnesses/xshell/run_cell.sh CELL, i.e. xshell run --durable --session cell --output jsonl --approval
+    auto --limits cell, under timeout 5 h + 10 min, the whole cell inside harnesses/memcap.sh's systemd
+    scope (MEMORY_MAX=12G). Limits: 500 model rounds, 5000 tool calls, 128 tool calls per response, 5 h
+    wall, 30 m per shell command, provider_retries 24, auto_continues 50. Prompt cache 1 h. Server-side
+    compaction at 400K input tokens. Direct API endpoint
+  isolation: >-
+    run_shell's shell is zsh -f +o bgnice under bubblewrap (harnesses/xshell/run_cell.sh, Linux branch): a new root holding only /usr, /etc and the cell's paths; read-write the workspace, the numba cache and a scratch HOME/TMPDIR; read-only the venv, bin/ and the interpreter; every namespace unshared, network included; private /tmp and /dev/shm; --die-with-parent; an empty environment. xshell's file tools are confined to the workspace. A private xshelld per cell; the API key is in its environment only. Probed before the cell.
+  toolset: yapcad
+  toolset_version: 820f5453e64d48c1b79737ba72d59574b7ebd976 with the [fast] extra (numba); SDF only, no OCC (toolsets/pins.json)
+  toolset_docs: yapCAD docs/ and examples/ at the pin, in toolset-docs/yapcad/
+  renderer: toolsets/render/cadbakeoff-render, copied to CELL/bin
+  machine: dedicated Linux runner (Proxmox VM, CPU type host; 8 CPUs, 15 GB RAM; Linux x86_64 7.0.0-44-generic; Python 3.12.3), otherwise idle
+prompt: tasks/assemble.py T4 yapcad at 7e868ce, byte-identical to the prompt of every other cell of the cohort (assembled at d5636ec; same sha256)
+prompt_sha256: ba2dc8da5bf05c19b1fe7349486ee087364ff1478ec3f18db25d7870ea0429fb
+reps: 3              # per harness; this is rep 2
+memory_max: 12G      # the whole cell ran in a systemd scope, MemoryMax=12G, no swap, OOMPolicy=continue (harnesses/memcap.sh, #34); the prompt did not state the cap
+memory_peak_bytes: 4663455744   # the scope's memory.peak over the first pass (includes page cache); no process was killed for memory
+started_utc: 2026-12-18T16:23:59Z
+finished_utc: 2026-12-18T17:42:08Z
+exit: 0 (completed; 1 h 18 min of the 5 h limit)
+agent:
+  wall_clock_s: 4689
+  model_rounds: 66
+  tool_calls: 74    # run_shell 50, job_output 9, write_file 8, read_file 4, view_image 3
+  compactions: 0
+  auto_continued: {"background_job_ended": 1}
+  provider_retries: 0
+  tokens: {input: 138, output: 242708, cache_read: 15267535, cache_write: 369913, cache_write_1h: 369913}
+  cost_usd_estimated: 10.87   # list prices: output 4.85, cache writes 2.96, cache reads 3.05
+scoring:
+  score_cell: >-
+    FAIL at 7e868ce: gates 7/7, checks 11/13 scored (scoring/score_cell.json). Failing: printed_parts_flat_on_bed (forearm_rear, wrist), dynamic_loads (dynamic_tipping: the 1 kg a1 move puts the centre of pressure 8.7 mm outside the footprint). One build 488 s; two rebuilds and the shipped out/ byte-identical over 189 files.
+handicaps: []        # no provider retries and no harness flags in this attempt; the two void attempts before it are in notes
+repair_rounds:
+  - round: 1
+    mode: resume
+    date_utc: 2026-12-18T18:02:54Z
+    invocation: harnesses/xshell/run_cell.sh CELL --repair 1 (run_cohort.sh, MEMORY_MAX=12G); limits 1 h, 150 model rounds
+    wall_clock_s: 1256
+    memory_peak_bytes: 4413259776
+    model_rounds: 12
+    tool_calls: 10    # run_shell 8, job_output 2
+    auto_continued: {"background_job_ended": 1}
+    provider_retries: 0
+    tokens: {input: 28, output: 7547, cache_read: 4590164, cache_write: 17386, cache_write_1h: 17386}
+    cost_usd_estimated: 1.21   # list prices: output 0.15, cache writes 0.14, cache reads 0.92
+    score_cell: >-
+      PASS: gates 7/7, checks 13/13 scored (repair-1/score_cell.json). Failing: none. One build 580 s; byte-identical over 201 files.
+    files: repair-1/feedback.md, repair-1/changes.diff, repair-1/score_cell.json, repair-1/score_cell.txt
+notes:
+  - >-
+    This is the third attempt at the cell, and it stands as the record whatever its outcome: the rule was set before it ran (posted on PR #35, 2026-12-18), because the two attempts before it were voided for harness failures that the runner's network caused or made worse. Both void attempts are kept on the runner, not in this record.
+  - >-
+    Void attempt 1 (xshell_yapcad-r2.void-harness-failed; 2026-12-16T07:29:47Z, repo d5636ec, no memory cap). The first pass ended with exit 1, outcome failed, after 3 h 25 min: 49 provider retries (connection timeouts to the API endpoint, 7156 s of backoff), the last 24 in a row, which exhausted provider_retries. The agent had made 29 tool calls and had no design. The cohort driver scored the empty workspace (compiles: "no build.sh") and ran a repair round, which wrote a design from scratch and ran out of its hour (exit 3; build.sh failed on yapCAD TapeUnsupported for spur_gear on the numba backend). Estimated cost $6.60 (first pass $4.07, repair $2.53).
+  - >-
+    Void attempt 2 (xshell_yapcad-r2.void-length-stop; 2026-12-18T02:02:08Z, repo c006c09, MEMORY_MAX=12G). After 26 tool calls, six requests in a row timed out mid-stream (16 provider retries in the pass, every one recovered); the response to the sixth retry spent the whole 64,000-token output limit on reasoning, with no text and no tool call. xshell at the pin ends a turn on a response the output limit cut off before any tool call and reports it completed (exit 0), so the first pass ended at 38 min with no design. (xshell #205, after the pin, continues such a turn.) The repair round designed from scratch in 20 min and failed: gates 6/7, checks 7/13. Estimated cost $6.81 (first pass $3.37, repair $3.44). Voided as a harness failure made worse by the network, as cohort v2 voided its xshell r3 for the sibling case (a cutoff inside a tool call).
+  - >-
+    The rerun ran on branch v3-yapcad-r2-rerun at 7e868ce: d5636ec plus the memory-cap commits and the driver's harness check (harnesses/harness_check.py, #36), harness changes only; no scorer or prompt change, xshell at the cohort's pin. It ran alone on the runner. The network was healthy during it (no provider retries in either round). The other cells of the cohort, except Claude Code r3's rerun, ran with no memory cap.
+  - >-
+    source/ is the first-pass workspace without scratch/out1 (a 300 MB copy of a build's out/ that the agent made to compare builds) and one scratch mesh (scratch/g14.stl, 3.3 MB); out/ is never in a record.
